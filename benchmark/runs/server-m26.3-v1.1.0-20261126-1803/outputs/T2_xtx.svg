@@ -1,0 +1,347 @@
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650">
+  <defs>
+    <!-- 背景渐变 -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0a0e2a"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    
+    <!-- 大爆炸中心光晕 -->
+    <radialGradient id="explosionCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="15%" stop-color="#ffff88"/>
+      <stop offset="30%" stop-color="#ffaa33"/>
+      <stop offset="50%" stop-color="#ff6622"/>
+      <stop offset="70%" stop-color="#cc2200"/>
+      <stop offset="100%" stop-color="#440000" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- 早期宇宙（极热致密） -->
+    <radialGradient id="earlyUniverse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#ffee88"/>
+      <stop offset="40%" stop-color="#ff9933"/>
+      <stop offset="60%" stop-color="#ff4411"/>
+      <stop offset="80%" stop-color="#aa1100"/>
+      <stop offset="100%" stop-color="#330000" stop-opacity="0.3"/>
+    </radialGradient>
+    
+    <!-- 宇宙微波背景辐射 -->
+    <radialGradient id="cmbGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#ff9933" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#cc5522" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#662211" stop-opacity="0.1"/>
+    </radialGradient>
+    
+    <!-- 星系颜色 -->
+    <radialGradient id="galaxy1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#aaddff"/>
+      <stop offset="60%" stop-color="#4488cc"/>
+      <stop offset="100%" stop-color="#112244" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="galaxy2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ffddaa"/>
+      <stop offset="60%" stop-color="#cc8844"/>
+      <stop offset="100%" stop-color="#442211" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffffff"/>
+    </marker>
+    
+    <!-- 时间轴箭头 -->
+    <marker id="timeArrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#aaccff"/>
+    </marker>
+    
+    <!-- 发光滤镜 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="900" height="650" fill="url(#bgGrad)"/>
+  
+  <!-- 星星装饰 -->
+  <g opacity="0.6">
+    <circle cx="50" cy="80" r="1" fill="#ffffff"/>
+    <circle cx="120" cy="40" r="1.5" fill="#aaccff"/>
+    <circle cx="200" cy="90" r="1" fill="#ffffff"/>
+    <circle cx="300" cy="30" r="1.2" fill="#ffddaa"/>
+    <circle cx="450" cy="60" r="1" fill="#ffffff"/>
+    <circle cx="580" cy="45" r="1.5" fill="#aaccff"/>
+    <circle cx="700" cy="70" r="1" fill="#ffffff"/>
+    <circle cx="820" cy="50" r="1.3" fill="#ffddaa"/>
+    <circle cx="860" cy="100" r="1" fill="#ffffff"/>
+    <circle cx="80" cy="150" r="1.2" fill="#aaccff"/>
+    <circle cx="830" cy="140" r="1" fill="#ffffff"/>
+    <circle cx="60" cy="300" r="1" fill="#ffffff"/>
+    <circle cx="850" cy="280" r="1.3" fill="#aaccff"/>
+    <circle cx="40" cy="450" r="1" fill="#ffffff"/>
+    <circle cx="870" cy="420" r="1.2" fill="#ffddaa"/>
+    <circle cx="70" cy="550" r="1" fill="#aaccff"/>
+    <circle cx="840" cy="560" r="1" fill="#ffffff"/>
+    <circle cx="350" cy="620" r="1.2" fill="#ffffff"/>
+    <circle cx="600" cy="630" r="1" fill="#aaccff"/>
+  </g>
+  
+  <!-- 标题 -->
+  <text x="450" y="40" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="28" fill="#ffffff" font-weight="bold">宇宙大爆炸理论</text>
+  <text x="450" y="65" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#aaccff">The Big Bang Theory — 宇宙起源的演变过程</text>
+  
+  <!-- 时间轴 -->
+  <line x1="80" y1="320" x2="820" y2="320" stroke="#aaccff" stroke-width="2" marker-end="url(#timeArrow)" opacity="0.7"/>
+  <text x="830" y="325" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="12" fill="#aaccff">时间 →</text>
+  
+  <!-- ===== 阶段1：奇点 (t=0) ===== -->
+  <g transform="translate(130, 280)">
+    <!-- 光晕效果 -->
+    <circle cx="0" cy="0" r="45" fill="url(#explosionCenter)" opacity="0.6" filter="url(#softGlow)"/>
+    <!-- 核心点 -->
+    <circle cx="0" cy="0" r="8" fill="#ffffff" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="4" fill="#ffffcc"/>
+    <!-- 辐射线 -->
+    <g stroke="#ffaa33" stroke-width="1.5" opacity="0.7">
+      <line x1="0" y1="-12" x2="0" y2="-35"/>
+      <line x1="10" y1="-8" x2="28" y2="-24"/>
+      <line x1="12" y1="0" x2="35" y2="0"/>
+      <line x1="10" y1="8" x2="28" y2="24"/>
+      <line x1="0" y1="12" x2="0" y2="35"/>
+      <line x1="-10" y1="8" x2="-28" y2="24"/>
+      <line x1="-12" y1="0" x2="-35" y2="0"/>
+      <line x1="-10" y1="-8" x2="-28" y2="-24"/>
+    </g>
+    <!-- 标签 -->
+    <text x="0" y="60" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#ffffff" font-weight="bold">① 奇点</text>
+    <text x="0" y="78" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#ffcc88">t = 0</text>
+    <text x="0" y="95" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">所有物质与能量</text>
+    <text x="0" y="110" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">集中于无限小点</text>
+  </g>
+  
+  <!-- ===== 阶段2：暴胀 (t≈10⁻³²秒) ===== -->
+  <g transform="translate(310, 280)">
+    <!-- 快速膨胀的环 -->
+    <circle cx="0" cy="0" r="55" fill="none" stroke="#ff6644" stroke-width="1.5" opacity="0.4"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="#ff8855" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#ffaa66" stroke-width="2" opacity="0.6"/>
+    <!-- 内部热区 -->
+    <circle cx="0" cy="0" r="25" fill="url(#earlyUniverse)" opacity="0.7"/>
+    <!-- 膨胀箭头 -->
+    <g stroke="#ffffff" stroke-width="1.5" opacity="0.8">
+      <line x1="30" y1="0" x2="48" y2="0" marker-end="url(#arrowhead)"/>
+      <line x1="-30" y1="0" x2="-48" y2="0" marker-end="url(#arrowhead)"/>
+      <line x1="0" y1="-30" x2="0" y2="-48" marker-end="url(#arrowhead)"/>
+      <line x1="0" y1="30" x2="0" y2="48" marker-end="url(#arrowhead)"/>
+    </g>
+    <!-- 标签 -->
+    <text x="0" y="75" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#ffffff" font-weight="bold">② 暴胀</text>
+    <text x="0" y="93" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#ffcc88">t ≈ 10⁻³² 秒</text>
+    <text x="0" y="110" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">宇宙以超光速</text>
+    <text x="0" y="125" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">指数级膨胀</text>
+  </g>
+  
+  <!-- ===== 阶段3：原初核合成 (t≈1-10分钟) ===== -->
+  <g transform="translate(490, 280)">
+    <!-- 等离子体云 -->
+    <circle cx="0" cy="0" r="50" fill="#ff6622" opacity="0.15"/>
+    <circle cx="0" cy="0" r="38" fill="#ff9944" opacity="0.2"/>
+    <!-- 粒子表示 -->
+    <g>
+      <!-- 质子（氢核）- 蓝色 -->
+      <circle cx="-15" cy="-12" r="5" fill="#4488ff" stroke="#ffffff" stroke-width="1"/>
+      <text x="-15" y="-9" text-anchor="middle" font-size="7" fill="#ffffff">p</text>
+      
+      <!-- 中子 - 灰色 -->
+      <circle cx="10" cy="-20" r="5" fill="#888888" stroke="#ffffff" stroke-width="1"/>
+      <text x="10" y="-17" text-anchor="middle" font-size="7" fill="#ffffff">n</text>
+      
+      <!-- 氘核（氢-2）-->
+      <circle cx="-5" cy="8" r="6" fill="#4488ff" stroke="#ffffff" stroke-width="1"/>
+      <circle cx="3" cy="8" r="4" fill="#888888" stroke="#ffffff" stroke-width="0.8"/>
+      
+      <!-- 氦-4核 -->
+      <circle cx="22" cy="15" r="6" fill="#ffaa33" stroke="#ffffff" stroke-width="1"/>
+      <text x="22" y="18" text-anchor="middle" font-size="7" fill="#ffffff">He</text>
+      
+      <!-- 电子 -->
+      <circle cx="-25" cy="20" r="3" fill="#ff44aa" stroke="#ffffff" stroke-width="0.8"/>
+      <circle cx="15" cy="-5" r="3" fill="#ff44aa" stroke="#ffffff" stroke-width="0.8"/>
+      
+      <!-- 光子 -->
+      <line x1="-20" y1="-25" x2="-10" y2="-30" stroke="#ffff66" stroke-width="1.5"/>
+      <line x1="25" y1="0" x2="35" y2="5" stroke="#ffff66" stroke-width="1.5"/>
+    </g>
+    <!-- 标签 -->
+    <text x="0" y="75" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#ffffff" font-weight="bold">③ 原初核合成</text>
+    <text x="0" y="93" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#ffcc88">t ≈ 1 ~ 10 分钟</text>
+    <text x="0" y="110" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">形成氢、氦等轻元素</text>
+    <text x="0" y="125" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">质子、中子结合成原子核</text>
+  </g>
+  
+  <!-- ===== 阶段4：复合时代 & CMB (t≈38万年) ===== -->
+  <g transform="translate(670, 280)">
+    <!-- 宇宙微波背景辐射 -->
+    <circle cx="0" cy="0" r="55" fill="url(#cmbGrad)" opacity="0.5"/>
+    <!-- 原子形成示意 -->
+    <!-- 氢原子 -->
+    <g transform="translate(-18, -10)">
+      <circle cx="0" cy="0" r="4" fill="#4488ff" stroke="#ffffff" stroke-width="0.8"/>
+      <ellipse cx="0" cy="0" rx="12" ry="5" fill="none" stroke="#ff44aa" stroke-width="1" opacity="0.7"/>
+      <circle cx="12" cy="0" r="2.5" fill="#ff44aa"/>
+    </g>
+    <!-- 氦原子 -->
+    <g transform="translate(18, -15)">
+      <circle cx="0" cy="0" r="4" fill="#ffaa33" stroke="#ffffff" stroke-width="0.8"/>
+      <ellipse cx="0" cy="0" rx="12" ry="5" fill="none" stroke="#ff44aa" stroke-width="1" opacity="0.7"/>
+      <circle cx="12" cy="0" r="2.5" fill="#ff44aa"/>
+      <ellipse cx="0" cy="0" rx="8" ry="3" fill="none" stroke="#ff44aa" stroke-width="0.8" opacity="0.6" transform="rotate(60)"/>
+    </g>
+    <!-- 中性原子云 -->
+    <circle cx="-10" cy="15" r="3" fill="#aaddff" opacity="0.6"/>
+    <circle cx="8" cy="20" r="3" fill="#aaddff" opacity="0.6"/>
+    <circle cx="0" cy="25" r="3" fill="#aaddff" opacity="0.6"/>
+    <circle cx="-20" cy="22" r="3" fill="#aaddff" opacity="0.6"/>
+    <!-- 标签 -->
+    <text x="0" y="75" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#ffffff" font-weight="bold">④ 复合时代</text>
+    <text x="0" y="93" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#ffcc88">t ≈ 38 万年</text>
+    <text x="0" y="110" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">电子与原子核结合成中性原子</text>
+    <text x="0" y="125" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">释放宇宙微波背景辐射(CMB)</text>
+  </g>
+  
+  <!-- ===== 阶段5：星系形成 (t≈数亿年) ===== -->
+  <g transform="translate(820, 280)">
+    <!-- 引力坍缩示意 -->
+    <!-- 暗物质晕 -->
+    <circle cx="0" cy="0" r="45" fill="#334466" opacity="0.15"/>
+    <circle cx="0" cy="0" r="35" fill="#445577" opacity="0.12"/>
+    <!-- 早期星系 -->
+    <g transform="translate(-15, -10)">
+      <ellipse cx="0" cy="0" rx="18" ry="6" fill="url(#galaxy1)" opacity="0.8" transform="rotate(-20)"/>
+      <circle cx="0" cy="0" r="4" fill="#ffffff" opacity="0.9"/>
+    </g>
+    <!-- 另一个星系 -->
+    <g transform="translate(15, 12)">
+      <ellipse cx="0" cy="0" rx="15" ry="5" fill="url(#galaxy2)" opacity="0.7" transform="rotate(30)"/>
+      <circle cx="0" cy="0" r="3" fill="#ffffff" opacity="0.8"/>
+    </g>
+    <!-- 恒星 -->
+    <circle cx="-5" cy="-25" r="2" fill="#ffffcc" filter="url(#glow)"/>
+    <circle cx="10" cy="-18" r="1.5" fill="#ffffff" filter="url(#glow)"/>
+    <circle cx="25" cy="5" r="2" fill="#ffddaa" filter="url(#glow)"/>
+    <circle cx="-25" cy="10" r="1.5" fill="#aaccff" filter="url(#glow)"/>
+    <!-- 标签 -->
+    <text x="0" y="75" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="14" fill="#ffffff" font-weight="bold">⑤ 星系形成</text>
+    <text x="0" y="93" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#ffcc88">t ≈ 数亿年</text>
+    <text x="0" y="110" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">引力使物质聚集</text>
+    <text x="0" y="125" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">形成恒星与星系</text>
+  </g>
+  
+  <!-- ===== 底部：现代宇宙 (t≈138亿年) ===== -->
+  <g transform="translate(450, 520)">
+    <!-- 大尺度结构背景 -->
+    <rect x="-380" y="-60" width="760" height="120" rx="10" fill="#0a1030" opacity="0.5"/>
+    
+    <!-- 星系团网络示意 -->
+    <!-- 暗物质纤维结构 -->
+    <g stroke="#334466" stroke-width="1" opacity="0.4" fill="none">
+      <path d="M-300,-20 Q-200,-40 -100,-15"/>
+      <path d="M-100,-15 Q0,-30 100,-10"/>
+      <path d="M100,-10 Q200,-25 300,0"/>
+      <path d="M-250,20 Q-150,0 -50,15"/>
+      <path d="M-50,15 Q50,-5 150,10"/>
+      <path d="M150,10 Q250,-10 320,5"/>
+      <path d="M-300,40 Q-200,20 -80,35"/>
+      <path d="M-80,35 Q30,15 120,30"/>
+      <path d="M120,30 Q220,10 310,25"/>
+    </g>
+    
+    <!-- 星系团节点 -->
+    <g>
+      <!-- 大星系团1 -->
+      <circle cx="-280" cy="-20" r="12" fill="#4466aa" opacity="0.3"/>
+      <circle cx="-280" cy="-20" r="5" fill="#aaccff" opacity="0.7"/>
+      
+      <!-- 大星系团2 -->
+      <circle cx="-120" cy="-15" r="15" fill="#4466aa" opacity="0.3"/>
+      <circle cx="-120" cy="-15" r="6" fill="#aaccff" opacity="0.7"/>
+      
+      <!-- 大星系团3 -->
+      <circle cx="80" cy="-10" r="14" fill="#4466aa" opacity="0.3"/>
+      <circle cx="80" cy="-10" r="5" fill="#aaccff" opacity="0.7"/>
+      
+      <!-- 大星系团4 -->
+      <circle cx="280" cy="0" r="13" fill="#4466aa" opacity="0.3"/>
+      <circle cx="280" cy="0" r="5" fill="#aaccff" opacity="0.7"/>
+      
+      <!-- 小星系 -->
+      <circle cx="-200" cy="15" r="4" fill="#ffddaa" opacity="0.6"/>
+      <circle cx="-30" cy="10" r="5" fill="#aaddff" opacity="0.6"/>
+      <circle cx="180" cy="20" r="4" fill="#ffcc88" opacity="0.6"/>
+      <circle cx="-330" cy="30" r="3" fill="#aaccff" opacity="0.5"/>
+      <circle cx="330" cy="15" r="4" fill="#ffddaa" opacity="0.5"/>
+      
+      <!-- 单个星系 -->
+      <g transform="translate(-250, -35)">
+        <ellipse cx="0" cy="0" rx="8" ry="3" fill="url(#galaxy1)" opacity="0.6" transform="rotate(-15)"/>
+      </g>
+      <g transform="translate(150, -25)">
+        <ellipse cx="0" cy="0" rx="7" ry="2.5" fill="url(#galaxy2)" opacity="0.6" transform="rotate(25)"/>
+      </g>
+    </g>
+    
+    <!-- 标签 -->
+    <text x="0" y="-45" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="16" fill="#ffffff" font-weight="bold">⑥ 现代宇宙</text>
+    <text x="0" y="55" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="12" fill="#ffcc88">t ≈ 138 亿年（当前）</text>
+    <text x="0" y="72" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="10" fill="#aaaaaa">宇宙持续膨胀，星系团沿暗物质纤维结构分布，形成大尺度宇宙网</text>
+  </g>
+  
+  <!-- ===== 底部注释框 ===== -->
+  <g transform="translate(450, 620)">
+    <rect x="-380" y="-18" width="760" height="30" rx="5" fill="#111a33" opacity="0.6"/>
+    <text x="0" y="2" text-anchor="middle" font-family="'Microsoft YaHei', 'SimHei', sans-serif" font-size="11" fill="#8899bb">
+      关键证据：宇宙微波背景辐射(CMB) · 哈勃红移定律(宇宙膨胀) · 轻元素丰度(氢氦比例) · 大尺度结构演化
+    </text>
+  </g>
+  
+  <!-- 连接各阶段的虚线 -->
+  <g stroke="#aaccff" stroke-width="1" stroke-dasharray="5,5" opacity="0.4">
+    <line x1="175" y1="280" x2="265" y2="280"/>
+    <line x1="355" y1="280" x2="445" y2="280"/>
+    <line x1="535" y1="280" x2="625" y2="280"/>
+    <line x1="715" y1="280" x2="775" y2="280"/>
+  </g>
+  
+</svg>
+```
+
+这张 SVG 图按时间顺序展示了宇宙大爆炸理论的六个关键阶段：
+
+| 阶段 | 名称 | 时间 | 核心内容 |
+|------|------|------|----------|
+| ① | **奇点** | t = 0 | 所有物质与能量集中于无限小的点 |
+| ② | **暴胀** | ~10⁻³²秒 | 宇宙以超光速指数级膨胀 |
+| ③ | **原初核合成** | ~1–10分钟 | 质子、中子结合形成氢、氦等轻元素原子核 |
+| ④ | **复合时代** | ~38万年 | 电子与原子核结合成中性原子，释放 CMB（宇宙微波背景辐射） |
+| ⑤ | **星系形成** | ~数亿年 | 引力使物质聚集，形成恒星与星系 |
+| ⑥ | **现代宇宙** | ~138亿年 | 宇宙持续膨胀，形成大尺度宇宙网结构 |
+
+底部还标注了支持该理论的四大关键观测证据：**CMB、哈勃红移、轻元素丰度、大尺度结构**。

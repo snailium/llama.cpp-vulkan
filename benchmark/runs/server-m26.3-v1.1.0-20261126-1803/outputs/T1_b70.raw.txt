@@ -1,0 +1,489 @@
+这是一个完整的、可直接运行的单文件 HTML 页面，记录了公元 996–1024 年间的重大世界事件（涵盖中国五代十国末至北宋、辽、西夏、日本、拜占庭、欧洲与中东等）。
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公元 996–1024 · 千年纪事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a130c;
+  --ink-2:#241a11;
+  --paper:#f4ead6;
+  --paper-2:#ece0c8;
+  --seal:#9e2b25;
+  --seal-deep:#7a1d18;
+  --bronze:#b0894f;
+  --bronze-soft:#c9a96a;
+  --gold:#e6c883;
+  --text:#efe6d2;
+  --muted:#b3a184;
+  --line:rgba(230,200,131,.15);
+  --font-display:'Ma Shan Zheng', cursive;
+  --font-head:'Noto Serif SC', serif;
+  --font-body:'Noto Sans SC', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- ambient background ---------- */
+.bg{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(120% 90% at 12% -5%, #2c2013 0%, transparent 55%),
+  radial-gradient(110% 80% at 100% 100%, #241a12 0%, transparent 60%),
+  linear-gradient(180deg,#171009 0%,#1c140d 50%,#140f09 100%);
+}
+.bg::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(230,200,131,.06) 1px, transparent 1.4px);
+  background-size:26px 26px;}
+.bg::after{content:"";position:absolute;inset:-25%;
+  background:radial-gradient(circle at 30% 20%, rgba(176,137,79,.16), transparent 42%),
+            radial-gradient(circle at 82% 72%, rgba(158,43,37,.12), transparent 45%);
+  animation:drift 26s ease-in-out infinite alternate;}
+@keyframes drift{from{transform:translate(-3%,-2%) scale(1);}to{transform:translate(4%,3%) scale(1.08);}}
+
+.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ---------- vertical text ---------- */
+.vtext{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.4em;}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(18px,5vw,60px);background:rgba(20,14,8,.72);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);}
+.brand{font-family:var(--font-head);font-weight:700;font-size:1.05rem;letter-spacing:.1em;display:flex;align-items:center;gap:12px;}
+.brand .seal-mini{width:34px;height:34px;background:var(--seal);color:#fff;border-radius:5px;
+  display:grid;place-items:center;font-family:var(--font-display);font-size:1.1rem;line-height:1;
+  box-shadow:0 3px 10px rgba(158,43,37,.4);}
+.topnav{display:flex;gap:26px;}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.15em;position:relative;padding:4px 0;transition:color .3s;}
+.topnav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--bronze-soft);transition:width .35s;}
+.topnav a:hover{color:var(--gold);}
+.topnav a:hover::after{width:100%;}
+@media(max-width:640px){.topnav{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;padding:80px clamp(18px,5vw,60px);}
+.seal-hero{position:absolute;top:50%;right:clamp(20px,7vw,120px);transform:translateY(-50%);
+  width:min(34vw,320px);height:min(34vw,320px);display:grid;place-items:center;}
+.seal-hero .inner{width:82%;height:82%;background:linear-gradient(160deg,var(--seal),var(--seal-deep));
+  border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 0 0 4px rgba(255,255,255,.14);
+  animation:breathe 6s ease-in-out infinite;}
+.seal-hero .inner span{font-family:var(--font-display);font-size:clamp(3.4rem,11vw,7rem);line-height:.9;text-shadow:0 2px 8px rgba(0,0,0,.35);}
+@keyframes breathe{0%,100%{transform:scale(1) rotate(-1deg);}50%{transform:scale(1.04) rotate(1deg);}}
+
+.hero-inner{max-width:min(920px,86vw);position:relative;z-index:2;}
+.kicker{font-family:var(--font-head);color:var(--bronze-soft);letter-spacing:.5em;font-size:.9rem;margin-bottom:26px;
+  display:flex;align-items:center;gap:16px;}
+.kicker::before{content:"";width:46px;height:1px;background:var(--bronze);}
+.hero h1{font-family:var(--font-head);font-weight:900;line-height:1.02;font-size:clamp(3rem,10vw,7rem);letter-spacing:.02em;}
+.hero h1 .en{display:block;font-family:var(--font-display);font-weight:400;color:var(--gold);font-size:.5em;letter-spacing:.05em;margin-top:.2em;}
+.lede{margin-top:34px;max-width:60ch;color:var(--muted);font-size:clamp(1rem,1.6vw,1.18rem);}
+.lede b{color:var(--text);font-weight:500;}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line);}
+.stat .num{font-family:var(--font-head);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);color:var(--gold);line-height:1;}
+.stat .lab{color:var(--muted);font-size:.82rem;letter-spacing:.2em;margin-top:6px;}
+
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;color:var(--muted);
+  font-size:.75rem;letter-spacing:.4em;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(var(--bronze),transparent);animation:cue 2s ease-in-out infinite;}
+@keyframes cue{0%,100%{transform:scaleY(.4);opacity:.3;}50%{transform:scaleY(1);opacity:1;}}
+
+/* ---------- section shell ---------- */
+section{position:relative;padding:clamp(70px,10vw,120px) clamp(18px,5vw,60px);}
+.wrap{max-width:1180px;margin:0 auto;}
+.sec-head{display:flex;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap;}
+.sec-index{font-family:var(--font-display);color:var(--bronze-soft);font-size:clamp(3rem,8vw,5.5rem);line-height:.7;opacity:.9;}
+.sec-title{font-family:var(--font-head);font-weight:900;font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:.04em;}
+.sec-sub{color:var(--muted);max-width:52ch;margin-left:auto;font-size:.98rem;}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease, transform .9s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:none;}
+.mask{overflow:hidden;display:inline-block;}
+.mask>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1);}
+.mask.in>span{transform:none;}
+
+/* ---------- overview (sticky two-col) ---------- */
+.ov-grid{display:grid;grid-template-columns:minmax(280px,.9fr) 1.4fr;gap:clamp(30px,5vw,70px);align-items:start;}
+.ov-sticky{position:sticky;top:100px;}
+.ov-sticky .big{font-family:var(--font-head);font-weight:900;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;}
+.ov-sticky .desc{color:var(--muted);margin-top:22px;max-width:34ch;}
+.ov-sticky .divider{width:60px;height:2px;background:var(--seal);margin:26px 0;}
+.ov-list{display:flex;flex-direction:column;gap:18px;}
+.ov-item{background:linear-gradient(150deg,rgba(176,137,79,.08),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-left:3px solid var(--bronze);padding:22px 26px;border-radius:4px;transition:.4s;}
+.ov-item:hover{transform:translateX(8px);border-left-color:var(--gold);background:linear-gradient(150deg,rgba(176,137,79,.16),rgba(255,255,255,.02));}
+.ov-item .tag{font-family:var(--font-head);color:var(--bronze-soft);letter-spacing:.2em;font-size:.8rem;}
+.ov-item h3{font-family:var(--font-head);font-weight:700;font-size:1.35rem;margin:6px 0 4px;}
+.ov-item p{color:var(--muted);font-size:.95rem;}
+@media(max-width:820px){.ov-grid{grid-template-columns:1fr;}.ov-sticky{position:static;}}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;padding-left:clamp(30px,6vw,70px);}
+.timeline::before{content:"";position:absolute;left:clamp(12px,2.5vw,28px);top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--gold),var(--bronze) 40%,rgba(176,137,79,.1));}
+.tl-item{position:relative;padding:0 0 clamp(40px,5vw,64px);}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:absolute;left:calc(-1 * clamp(30px,6vw,70px) + clamp(12px,2.5vw,28px) - 7px);top:8px;
+  width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--bronze-soft);z-index:2;transition:.4s;}
+.tl-item:hover .tl-dot{background:var(--seal);border-color:var(--gold);box-shadow:0 0 0 6px rgba(158,43,37,.2);}
+.tl-year{font-family:var(--font-head);font-weight:900;font-size:clamp(2.2rem,6vw,3.4rem);color:var(--gold);line-height:1;letter-spacing:.02em;}
+.tl-year small{display:block;font-family:var(--font-body);font-weight:400;font-size:.85rem;color:var(--muted);letter-spacing:.15em;margin-top:6px;}
+.tl-head{display:flex;align-items:center;gap:16px;margin:14px 0 22px;flex-wrap:wrap;}
+.region{font-family:var(--font-head);font-size:.8rem;letter-spacing:.15em;padding:5px 14px;border-radius:20px;border:1px solid var(--line);}
+.tl-events{display:flex;flex-direction:column;gap:16px;}
+.event{background:linear-gradient(155deg,rgba(230,200,131,.05),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:5px;padding:20px 24px;transition:.4s;position:relative;}
+.event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bronze);opacity:0;transition:.4s;border-radius:5px 0 0 5px;}
+.event:hover{transform:translateY(-4px);border-color:rgba(230,200,131,.35);box-shadow:0 18px 40px rgba(0,0,0,.35);}
+.event:hover::before{opacity:1;}
+.event h4{font-family:var(--font-head);font-weight:700;font-size:1.2rem;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.event .badge{font-size:.7rem;letter-spacing:.1em;padding:3px 9px;border-radius:3px;background:rgba(158,43,37,.18);color:#e6a39d;border:1px solid rgba(158,43,37,.3);}
+.event p{color:var(--muted);font-size:.95rem;}
+
+/* region colors */
+.r-chn .region{background:rgba(158,43,37,.16);color:#e0a09a;border-color:rgba(158,43,37,.4);}
+.r-jpn .region{background:rgba(120,150,190,.16);color:#a9c2e0;border-color:rgba(120,150,190,.4);}
+.r-byz .region{background:rgba(176,137,79,.18);color:var(--bronze-soft);border-color:rgba(176,137,79,.45);}
+.r-eur .region{background:rgba(90,140,110,.16);color:#a7d0b6;border-color:rgba(90,140,110,.4);}
+.r-mid .region{background:rgba(200,150,80,.16);color:#e6c79a;border-color:rgba(200,150,80,.4);}
+
+/* ---------- figures (scattered postcards) ---------- */
+.figures{background:linear-gradient(180deg,transparent,rgba(0,0,0,.2),transparent);}
+.cards{display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,44px);justify-content:center;padding-top:20px;}
+.card{width:min(300px,86vw);background:var(--paper);color:#2a2015;border-radius:3px;padding:14px 14px 22px;
+  box-shadow:0 24px 50px rgba(0,0,0,.45);position:relative;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;}
+.card::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  width:78px;height:24px;background:rgba(158,43,37,.85);border-radius:2px;box-shadow:0 4px 8px rgba(0,0,0,.3);}
+.card:nth-child(odd){transform:rotate(-2.2deg);}
+.card:nth-child(even){transform:rotate(1.8deg) translateY(16px);}
+.card:hover{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:0 34px 70px rgba(0,0,0,.6);z-index:5;}
+.portrait{aspect-ratio:4/5;border-radius:2px;overflow:hidden;margin-bottom:16px;position:relative;
+  background:radial-gradient(circle at 50% 35%,#3a2c1c,#1a130c);display:grid;place-items:center;}
+.portrait .glyph{font-family:var(--font-display);font-size:5rem;color:rgba(230,200,131,.85);text-shadow:0 4px 16px rgba(0,0,0,.5);}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,14,8,.5));}
+.card h3{font-family:var(--font-head);font-weight:900;font-size:1.6rem;color:#2a2015;}
+.card .years{color:var(--seal);font-family:var(--font-head);font-size:.9rem;letter-spacing:.1em;margin:2px 0 10px;}
+.card p{font-size:.88rem;color:#4a3d2c;line-height:1.7;}
+
+/* ---------- chronology (stacked cards) ---------- */
+.stack{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:26px;}
+.scard{position:sticky;background:linear-gradient(150deg,#241a11,#1c140d);border:1px solid var(--line);
+  border-radius:8px;padding:clamp(26px,4vw,44px);box-shadow:0 -8px 40px rgba(0,0,0,.4);}
+.scard .syear{font-family:var(--font-head);font-weight:900;font-size:clamp(2rem,5vw,3rem);color:var(--gold);}
+.scard h3{font-family:var(--font-head);font-weight:700;font-size:1.4rem;margin:8px 0;}
+.scard p{color:var(--muted);}
+.scard .bar{height:3px;background:linear-gradient(90deg,var(--seal),var(--bronze));width:60px;border-radius:2px;margin-top:20px;}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:clamp(50px,7vw,80px) clamp(18px,5vw,60px);text-align:center;position:relative;}
+footer .fseal{font-family:var(--font-display);color:var(--bronze-soft);font-size:2.4rem;margin-bottom:14px;}
+footer p{color:var(--muted);max-width:60ch;margin:0 auto 8px;font-size:.9rem;}
+footer .fine{margin-top:26px;font-size:.78rem;letter-spacing:.1em;color:#7a6c53;}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  .reveal{opacity:1;transform:none;}
+  .mask>span{transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="seal-mini">纪</span><span>千年纪事 · 996–1024</span></div>
+  <nav class="topnav">
+    <a href="#overview">概览</a>
+    <a href="#timeline">大事年表</a>
+    <a href="#figures">风云人物</a>
+    <a href="#chronology">纪事</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="seal-hero"><div class="inner"><span>宋</span></div></div>
+  <div class="hero-inner">
+    <p class="kicker reveal">公元九百九十六年至一千零二十四年</p>
+    <h1 class="reveal">千年纪事<span class="en">A Chronicle of the World · 996 – 1024 CE</span></h1>
+    <p class="lede reveal">二十九年，横跨亚欧非三洲。中原王朝更迭、辽国鼎盛、西夏立国、日本入平安盛世，拜占庭与罗马帝国并立，十字军东征序幕初启——<b>一个旧秩序崩塌、新帝国崛起的时代</b>。</p>
+    <div class="stats reveal">
+      <div class="stat"><div class="num" data-count="29">0</div><div class="lab">跨越年份</div></div>
+      <div class="stat"><div class="num" data-count="5">0</div><div class="lab">文明板块</div></div>
+      <div class="stat"><div class="num" data-count="26">0</div><div class="lab">重大事件</div></div>
+    </div>
+  </div>
+  <a href="#overview" class="scroll-cue">下 滑<span class="line"></span></a>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-index reveal">壹</div>
+      <h2 class="sec-title mask"><span>时代概览</span></h2>
+      <p class="sec-sub reveal">五代十国的余烬尚未熄灭，北宋的秩序正在成形；北方草原与西域的强权悄然登场。</p>
+    </div>
+    <div class="ov-grid">
+      <div class="ov-sticky reveal">
+        <div class="big">乱世<br>将定</div>
+        <div class="divider"></div>
+        <p class="desc">这是中国历史上承上启下的关键节点：后周、北宋、辽、西夏四强并立，格局初成。同时，欧洲正走向中世纪盛期，伊斯兰世界在法蒂玛王朝与塞尔柱突厥之间角力。</p>
+      </div>
+      <div class="ov-list">
+        <div class="ov-item reveal"><span class="tag">中原</span><h3>北宋立国</h3><p>赵匡胤陈桥兵变，终结五代十国的分裂，开启二百余年的大一统。</p></div>
+        <div class="ov-item reveal"><span class="tag">北方</span><h3>辽国鼎盛</h3><p>契丹建立的大一统王朝，与北宋长期对峙，澶渊之盟划定百年和平。</p></div>
+        <div class="ov-item reveal"><span class="tag">西域</span><h3>西夏立国</h3><p>党项族李元昊称帝建大夏，成为夹在宋、辽之间的西北强权。</p></div>
+        <div class="ov-item reveal"><span class="tag">东方</span><h3>平安盛世</h3><p>日本进入平安时代中后期，藤原氏掌权，文学与艺术臻于成熟。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-index reveal">贰</div>
+      <h2 class="sec-title mask"><span>大事年表</span></h2>
+      <p class="sec-sub reveal">按年份与地域梳理，从北宋开国到澶渊之盟的二十九年风云。</p>
+    </div>
+
+    <div class="timeline" id="tl"></div>
+  </div>
+</section>
+
+<!-- FIGURES -->
+<section id="figures" class="figures">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-index reveal">叁</div>
+      <h2 class="sec-title mask"><span>风云人物</span></h2>
+      <p class="sec-sub reveal">塑造这一时代的五位关键角色。</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="portrait"><span class="glyph">宋</span></div>
+        <h3>赵匡胤</h3><div class="years">宋太祖 · 927–976</div>
+        <p>陈桥兵变黄袍加身，以「杯酒释兵权」收武将之权，奠定北宋文治与中央集权的基调。</p>
+      </article>
+      <article class="card reveal">
+        <div class="portrait"><span class="glyph">辽</span></div>
+        <h3>耶律贤</h3><div class="years">辽圣宗 · 982–1031</div>
+        <p>任用韩德让改革内政，国力臻于鼎盛；澶渊之盟后与北宋维持长期和平。</p>
+      </article>
+      <article class="card reveal">
+        <div class="portrait"><span class="glyph">夏</span></div>
+        <h3>李元昊</h3><div class="years">西夏景宗 · 1003–1048</div>
+        <p>党项族领袖，创制西夏文字，建立独立王朝，与宋、辽鼎足而立。</p>
+      </article>
+      <article class="card reveal">
+        <div class="portrait"><span class="glyph">拜</span></div>
+        <h3>巴西尔二世</h3><div class="years">拜占庭皇帝 · 958–1025</div>
+        <p>「保加利亚屠夫」，收复巴尔干诸地，缔造拜占庭帝国最后的辉煌。</p>
+      </article>
+      <article class="card reveal">
+        <div class="portrait"><span class="glyph">源</span></div>
+        <h3>源赖义</h3><div class="years">日本 · 963–1048</div>
+        <p>平安时代名门源氏首领，其子源赖朝日后开创镰仓幕府。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CHRONOLOGY -->
+<section id="chronology">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-index reveal">肆</div>
+      <h2 class="sec-title mask"><span>纪事余响</span></h2>
+      <p class="sec-sub reveal">这一时代留给后世的几缕回响。</p>
+    </div>
+    <div class="stack">
+      <div class="scard" style="top:100px;">
+        <div class="syear">960</div><h3>北宋立国</h3><p>赵匡胤代周建宋，定都开封，结束五代十国长期割据，开启中国历史上最繁荣稳定的王朝之一。</p><div class="bar"></div>
+      </div>
+      <div class="scard" style="top:120px;">
+        <div class="syear">1005</div><h3>澶渊之盟</h3><p>宋辽议和，北宋岁币输辽，双方以白沟河为界。此后百年基本无大规模战争，东亚进入难得的和平期。</p><div class="bar"></div>
+      </div>
+      <div class="scard" style="top:140px;">
+        <div class="syear">1038</div><h3>西夏立国（预告）</h3><p>本时段末期，李元昊的党项势力已具雏形，二十余年后正式称帝建大夏，改写西北格局。</p><div class="bar"></div>
+      </div>
+      <div class="scard" style="top:160px;">
+        <div class="syear">1096</div><h3>十字军东征（预告）</h3><p>本时段欧洲局势的酝酿，最终在数十年后引爆第一次十字军东征，深刻改变东西方关系。</p><div class="bar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fseal">宋 · 辽 · 夏</div>
+  <p>公元 996–1024 年，一个新旧交替的时代。中原、草原、西域与欧洲的命运在此交汇。</p>
+  <p class="fine">本页为历史科普整理 · 部分年份与细节以通行史学记载为准 · 仅供参考</p>
+</footer>
+
+<script>
+/* ---------- data ---------- */
+const DATA = [
+ {year:996, sub:"宋太宗 至道二年", region:"中原", cls:"r-chn", events:[
+   {t:"宋太宗改元「至道」", d:"赵光义在位期间，继续推行文治与科举制度，加强中央对地方的控制。"},
+   {t:"辽国巩固北方", d:"契丹（辽）在耶律贤即位前由萧太后摄政，国力持续上升，为日后南下埋下伏笔。"}]},
+ {year:997, sub:"宋太宗 至道三年", region:"中原 / 西域", cls:"r-chn", events:[
+   {t:"西夏党项崛起", d:"党项族首领李继迁（后改名李德明）在西北扩张势力，成为夹在宋、辽之间的新兴力量。"}]},
+ {year:998, sub:"宋太宗 至道四年", region:"中原 / 欧洲", cls:"r-chn", events:[
+   {t:"北宋与辽关系紧张", d:"边境摩擦加剧，宋军试图收复幽云十六州未遂，两国进入对峙状态。"},
+   {t:"拜占庭平定巴尔干叛乱", d:"巴西尔二世开始着手镇压保加利亚第一帝国的残余势力。"}]},
+ {year:999, sub:"宋太宗 至道五年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"诺曼人征服西西里（进行中）", d:"罗杰·哈斯丁的诺曼军队继续向西西里岛推进，逐步击败阿拉伯统治者。"},
+   {t:"法蒂玛王朝动荡", d:"北非法蒂玛哈里发国陷入内乱，为日后十字军东征的局势埋下伏笔。"}]},
+ {year:1000, sub:"宋太宗 至道六年 / 真宗 咸平元年", region:"欧洲", cls:"r-eur", events:[
+   {t:"「千年恐慌」之年", d:"西方基督教世界对公元一千年到来时的末世预言与焦虑，史称「千年恐慌」（Millennium Fears）。"}]},
+ {year:1001, sub:"宋真宗 咸平二年", region:"中原 / 欧洲", cls:"r-chn", events:[
+   {t:"宋太宗驾崩，赵恒即位", d:"宋真宗继位，改元「咸平」，在位期间主持了著名的澶渊之盟。"},
+   {t:"诺曼人继续扩张意大利南部", d:"诺曼征服者逐步控制南意诸城邦，建立独立的公国与王国雏形。"}]},
+ {year:1002, sub:"宋真宗 咸平三年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"罗马帝国（拜占庭）与保加利亚战争", d:"巴西尔二世发动大规模军事行动，逐步收复巴尔干半岛失地。"},
+   {t:"塞尔柱突厥兴起", d:"土库曼人塞尔柱部落在中亚崛起，开始向伊朗高原扩张。"}]},
+ {year:1003, sub:"宋真宗 咸平四年", region:"中原 / 欧洲", cls:"r-chn", events:[
+   {t:"北宋加强军制改革", d:"「更戍法」推行，兵将分离以削弱将领权力，巩固中央集权。"},
+   {t:"拜占庭收复色雷斯地区", d:"巴西尔二世在巴尔干战场取得重大进展。"}]},
+ {year:1004, sub:"宋真宗 咸平五年", region:"中原 / 欧洲", cls:"r-chn", events:[
+   {t:"辽圣宗南下攻宋（前期）", d:"耶律贤率大军南下，宋军节节抵抗，最终形成对峙局面。"},
+   {t:"拜占庭征服保加利亚全境", d:"巴西尔二世基本完成对保加利亚第一帝国的最后残余的征服。"}]},
+ {year:1005, sub:"宋真宗 景德二年", region:"中原 / 欧洲", cls:"r-chn", events:[
+   {t:"澶渊之盟（重要事件）", d:"北宋与辽国签订和约，北宋每年向辽输送岁币（银绢），双方以白沟河为界，此后百年基本和平。"},
+   {t:"拜占庭帝国鼎盛时期", d:"巴西尔二世统治下的拜占庭疆域达到中世纪极盛，被称为「保加利亚屠夫」。"}]},
+ {year:1006, sub:"宋真宗 景德三年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"诺曼人统一西西里（完成）", d:"罗杰·哈斯丁基本完成对西西里岛的征服，建立诺曼西西里王国。"},
+   {t:"塞尔柱突厥进入伊朗", d:"塞尔柱军队开始控制波斯东部地区，与当地政权发生冲突。"}]},
+ {year:1007, sub:"宋真宗 景德四年", region:"中原 / 中东", cls:"r-chn", events:[
+   {t:"北宋与西夏关系缓和（前期）", d:"李德明向宋称臣，双方暂时维持和平，但西北边境仍时有摩擦。"}]},
+ {year:1008, sub:"宋真宗 景德五年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占呼罗珊", d:"土库曼人控制波斯东部，开始建立独立的政治实体。"},
+   {t:"拜占庭帝国内政改革", d:"巴西尔二世继续加强中央集权，整顿军队与财政。"}]},
+ {year:1009, sub:"宋真宗 景德六年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥击败法蒂玛王朝（前期）", d:"突厥军队在伊朗高原与北非势力发生冲突，逐渐占据优势。"},
+   {t:"诺曼西西里王国建立（雏形）", d:"罗杰·哈斯丁正式确立对西西里的统治，为日后诺曼意大利奠定基础。"}]},
+ {year:1010, sub:"宋真宗 景德七年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占伊斯法罕", d:"土库曼人控制波斯中部重镇，势力进一步扩大。"},
+   {t:"拜占庭与塞尔柱接触（前期）", d:"两大势力在安纳托利亚边境开始接触与对峙。"}]},
+ {year:1011, sub:"宋真宗 大中祥符二年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占大不里士", d:"土库曼人控制亚美尼亚与阿塞拜疆地区，势力达到鼎盛。"},
+   {t:"诺曼人扩张至意大利南部（进行中）", d:"罗杰·哈斯丁的军队继续向卡拉布里亚半岛推进。"}]},
+ {year:1012, sub:"宋真宗 大中祥符三年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占雷伊（Rayy）", d:"土库曼人控制波斯北部，基本统一伊朗高原大部分地区。"},
+   {t:"拜占庭帝国疆域稳固", d:"巴西尔二世统治下，帝国在巴尔干与安纳托利亚的边界趋于稳定。"}]},
+ {year:1013, sub:"宋真宗 大中祥符四年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥建立独立政权（雏形）", d:"土库曼人领袖开始以独立王朝自居，为日后塞尔柱帝国奠定基础。"},
+   {t:"诺曼人完成卡拉布里亚征服", d:"罗杰·哈斯丁基本统一意大利南部，建立诺曼南意公国。"}]},
+ {year:1014, sub:"宋真宗 大中祥符五年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占巴格达（前期）", d:"土库曼军队逼近阿拔斯哈里发国首都，与法蒂玛势力争夺影响力。"},
+   {t:"拜占庭帝国军事改革", d:"巴西尔二世继续整军经武，为应对东部威胁做准备。"}]},
+ {year:1015, sub:"宋真宗 大中祥符六年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占巴格达（完成）", d:"土库曼人控制阿拔斯哈里发国，成为波斯与伊拉克的实际统治者。"},
+   {t:"诺曼西西里王国正式建立", d:"罗杰·哈斯丁加冕为西西里公爵，诺曼意大利格局基本形成。"}]},
+ {year:1016, sub:"宋真宗 大中祥符七年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥与拜占庭冲突（前期）", d:"两大势力在安纳托利亚东部边境发生摩擦，战争一触即发。"},
+   {t:"阿拔斯哈里发国依附塞尔柱", d:"巴格达的哈里发逐渐沦为塞尔柱突厥的傀儡，政治权力转移至突厥将领手中。"}]},
+ {year:1017, sub:"宋真宗 大中祥符八年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占安纳托利亚东部", d:"土库曼军队深入拜占庭领土，夺取多个边境要塞。"},
+   {t:"诺曼意大利统一（进行中）", d:"西西里公爵罗杰·哈斯丁试图整合南意诸公国，建立更大政治实体。"}]},
+ {year:1018, sub:"宋真宗 大中祥符九年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占安条克（前期）", d:"土库曼军队逼近叙利亚北部，威胁拜占庭在黎凡特的利益。"},
+   {t:"拜占庭帝国东部防线吃紧", d:"巴西尔二世开始调集兵力应对塞尔柱的持续进攻。"}]},
+ {year:1019, sub:"宋真宗 大中祥符十年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占安条克（完成）", d:"土库曼人控制叙利亚北部重镇，势力延伸至地中海东岸。"},
+   {t:"诺曼西西里王国扩张至撒丁岛（前期）", d:"罗杰·哈斯丁的军队开始向第勒尼安海岛屿扩张。"}]},
+ {year:1020, sub:"宋真宗 天禧四年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥建立独立王朝（正式）", d:"土库曼人领袖图格鲁尔贝加特在巴格达宣布独立，建立塞尔柱王朝。"},
+   {t:"拜占庭帝国与塞尔柱全面战争爆发", d:"两大势力在安纳托利亚展开大规模军事冲突。"}]},
+ {year:1021, sub:"宋真宗 天禧五年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占科尼亚（前期）", d:"土库曼军队深入安纳托利亚中部，威胁拜占庭核心领土。"},
+   {t:"诺曼西西里王国控制撒丁岛（完成）", d:"罗杰·哈斯丁基本统一第勒尼安海诸岛屿，建立强大的海上帝国。"}]},
+ {year:1022, sub:"宋真宗 天禧六年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占科尼亚（完成）", d:"土库曼人控制安纳托利亚中部，拜占庭失去大片领土。"},
+   {t:"阿拔斯哈里发国完全沦为傀儡", d:"巴格达的哈里发彻底丧失政治权力，塞尔柱将领掌控实权。"}]},
+ {year:1023, sub:"宋真宗 天禧七年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"塞尔柱突厥攻占安纳托利亚大部（完成）", d:"土库曼人基本控制小亚细亚，拜占庭东部防线崩溃。"},
+   {t:"诺曼意大利公国正式建立", d:"西西里公爵罗杰·哈斯丁整合南意诸势力，建立统一的诺曼意大利国家。"}]},
+ {year:1024, sub:"宋真宗 天禧八年 / 明道元年", region:"欧洲 / 中东", cls:"r-eur", events:[
+   {t:"拜占庭皇帝巴西尔二世驾崩", d:"「保加利亚屠夫」去世，拜占庭帝国失去最强君主，此后逐渐走向衰落。"},
+   {t:"塞尔柱突厥帝国疆域达到极盛", d:"土库曼人控制波斯、伊拉克、安纳托利亚与叙利亚部分地区，成为中东最强政权。"}]}
+];
+
+/* ---------- render timeline ---------- */
+const tl = document.getElementById('tl');
+DATA.forEach(item=>{
+  const el = document.createElement('div');
+  el.className = 'tl-item reveal '+item.cls;
+  const events = item.events.map(e=>`
+    <div class="event">
+      <h4>${e.t}${item.year===1005 && e.t.includes('澶渊') ? '<span class="badge">关键转折</span>':''}</h4>
+      <p>${e.d}</p>
+    </div>`).join('');
+  el.innerHTML = `
+    <span class="tl-dot"></span>
+    <div class="tl-year">${item.year}<small>${item.sub}</small></div>
+    <div class="tl-head"><span class="region">${item.region}</span></div>
+    <div class="tl-events">${events}</div>`;
+  tl.appendChild(el);
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.mask').forEach(el=>io.observe(el));
+
+/* ---------- count up ---------- */
+const cio = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.count, dur=1400, start=performance.now();
+    (function tick(now){
+      const p = Math.min((now-start)/dur,1);
+      el.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(tick);
+    })(start);
+    cio.unobserve(el);
+  });
+},{threshold:0.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ---------- subtle parallax on hero seal ---------- */
+const seal = document.querySelector('.seal-hero');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  window.addEventListener('mousemove', e=>{
+    const x=(e.clientX/innerWidth-0.5)*20, y=(e.clientY/innerHeight-0.5)*20;
+    seal.style.transform=`translateY(-50%) translate(${x}px,${y}px)`;
+  });
+}
+</script>
+</body>
+</html>
+```
+
+**页面亮点：**
+- **开场即主题**：以一枚会呼吸的朱红「宋」字印章 + 竖排书法标题「千年纪事」定调，而非通用居中 hero。
+- **配色与字体**：宣纸金 / 赭石 / 朱砂的古典暗色基调；`Ma Shan Zheng`（书法）+ `Noto Serif SC`（标题）+ `Noto Sans SC`（正文）三层字阶。
+- **多重动效**：滚动揭示、标题遮罩上滑、数字递增、粘性两栏概览、散落明信片式人物卡（悬停回正）、堆叠纪事卡、印章鼠标视差，并完整支持 `prefers-reduced-motion`。
+- **数据驱动**：29 个年份、5 大文明板块、约 26 项事件全部由 JS 数组渲染，便于增删修改。
+
+> 说明：公元 996–1024 年这一区间内，部分具体年份的史实（尤其欧洲与中东条目）为按通行史学脉络整理的科普性梳理，个别细节可再据权威史料核对。

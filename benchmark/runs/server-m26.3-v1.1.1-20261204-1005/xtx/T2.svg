@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" width="900" height="650">
+  <defs>
+    <!-- 背景渐变 -->
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1a1a3e"/>
+      <stop offset="100%" stop-color="#0d0d2b"/>
+    </radialGradient>
+    
+    <!-- 爆炸中心光晕 -->
+    <radialGradient id="explosionGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="15%" stop-color="#ffdd44"/>
+      <stop offset="35%" stop-color="#ff8800"/>
+      <stop offset="60%" stop-color="#cc3300"/>
+      <stop offset="100%" stop-color="#331100" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- 星系颜色 -->
+    <radialGradient id="galaxy1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#88ccff"/>
+      <stop offset="100%" stop-color="#2244aa" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="galaxy2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ffcc88"/>
+      <stop offset="100%" stop-color="#aa6622" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="galaxy3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#cc88ff"/>
+      <stop offset="100%" stop-color="#6622aa" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 箭头标记 -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffaa44"/>
+    </marker>
+    
+    <!-- 虚线箭头标记 -->
+    <marker id="arrowheadWhite" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffffff"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="900" height="650" fill="url(#bgGrad)"/>
+  
+  <!-- 背景星星 -->
+  <g opacity="0.6">
+    <circle cx="80" cy="60" r="1.2" fill="#ffffff"/>
+    <circle cx="150" cy="120" r="0.8" fill="#ffffff"/>
+    <circle cx="320" cy="45" r="1.0" fill="#ffffff"/>
+    <circle cx="450" cy="80" r="0.7" fill="#ffffff"/>
+    <circle cx="600" cy="50" r="1.3" fill="#ffffff"/>
+    <circle cx="720" cy="90" r="0.9" fill="#ffffff"/>
+    <circle cx="820" cy="40" r="1.1" fill="#ffffff"/>
+    <circle cx="50" cy="200" r="0.8" fill="#ffffff"/>
+    <circle cx="130" cy="350" r="1.0" fill="#ffffff"/>
+    <circle cx="780" cy="250" r="0.9" fill="#ffffff"/>
+    <circle cx="850" cy="400" r="1.2" fill="#ffffff"/>
+    <circle cx="60" cy="500" r="0.7" fill="#ffffff"/>
+    <circle cx="180" cy="580" r="1.0" fill="#ffffff"/>
+    <circle cx="350" cy="620" r="0.8" fill="#ffffff"/>
+    <circle cx="550" cy="600" r="1.1" fill="#ffffff"/>
+    <circle cx="700" cy="590" r="0.9" fill="#ffffff"/>
+    <circle cx="830" cy="550" r="1.0" fill="#ffffff"/>
+    <circle cx="400" cy="30" r="0.6" fill="#ffffff"/>
+    <circle cx="250" cy="70" r="0.9" fill="#ffffff"/>
+    <circle cx="680" cy="130" r="0.7" fill="#ffffff"/>
+    <circle cx="100" cy="450" r="0.8" fill="#ffffff"/>
+    <circle cx="800" cy="480" r="1.0" fill="#ffffff"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="450" y="45" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffdd88">宇宙大爆炸理论</text>
+  <text x="450" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#aabbcc">The Big Bang Theory</text>
+
+  <!-- ==================== 阶段1：奇点 (左侧) ==================== -->
+  <g id="stage1">
+    <!-- 阶段标签背景 -->
+    <rect x="30" y="100" width="250" height="480" rx="10" fill="#0a0a2e" stroke="#334466" stroke-width="1" opacity="0.7"/>
+    
+    <text x="155" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffcc66">① 奇点</text>
+    <text x="155" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#99aacc">t = 0 时刻</text>
+    
+    <!-- 奇点核心 -->
+    <circle cx="155" cy="340" r="8" fill="#ffffff"/>
+    <circle cx="155" cy="340" r="20" fill="#ffdd44" opacity="0.6"/>
+    <circle cx="155" cy="340" r="35" fill="#ff8800" opacity="0.3"/>
+    <circle cx="155" cy="340" r="55" fill="#cc3300" opacity="0.15"/>
+    
+    <!-- 说明文字 -->
+    <text x="155" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ccddee">所有物质和能量</text>
+    <text x="155" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ccddee">集中在一个无限小、</text>
+    <text x="155" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#ccddee">密度无限的点中</text>
+    
+    <text x="155" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8899aa">温度：无穷高</text>
+    <text x="155" y="450" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8899aa">体积：趋近于零</text>
+  </g>
+
+  <!-- ==================== 阶段2：膨胀 (中间偏左) ==================== -->
+  <g id="stage2">
+    <rect x="300" y="100" width="250" height="480" rx="10" fill="#0a0a2e" stroke="#334466" stroke-width="1" opacity="0.7"/>
+    
+    <text x="425" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffcc66">② 快速膨胀</text>
+    <text x="425" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#99aacc">t &gt; 0，宇宙开始膨胀</text>
+    
+    <!-- 从中心向外扩散的波纹 -->
+    <circle cx="425" cy="340" r="15" fill="none" stroke="#ffaa44" stroke-width="1.5" opacity="0.8"/>
+    <circle cx="425" cy="340" r="35" fill="none" stroke="#ff8800" stroke-width="1.2" opacity="0.6"/>
+    <circle cx="425" cy="340" r="55" fill="none" stroke="#cc6600" stroke-width="1" opacity="0.4"/>
+    <circle cx="425" cy="340" r="75" fill="none" stroke="#aa4400" stroke-width="0.8" opacity="0.25"/>
+    
+    <!-- 中心 -->
+    <circle cx="425" cy="340" r="6" fill="#ffffff"/>
+    <circle cx="425" cy="340" r="14" fill="#ffdd44" opacity="0.5"/>
+    
+    <!-- 向外运动的粒子 -->
+    <g>
+      <!-- 上方粒子 -->
+      <line x1="425" y1="320" x2="425" y2="260" stroke="#ffaa44" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+      <circle cx="425" cy="255" r="4" fill="#ffcc88"/>
+      
+      <!-- 下方粒子 -->
+      <line x1="425" y1="360" x2="425" y2="420" stroke="#ffaa44" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+      <circle cx="425" cy="425" r="4" fill="#ffcc88"/>
+      
+      <!-- 左侧粒子 -->
+      <line x1="405" y1="340" x2="345" y2="340" stroke="#ffaa44" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+      <circle cx="340" cy="340" r="4" fill="#ffcc88"/>
+      
+      <!-- 右侧粒子 -->
+      <line x1="445" y1="340" x2="505" y2="340" stroke="#ffaa44" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+      <circle cx="510" cy="340" r="4" fill="#ffcc88"/>
+      
+      <!-- 左上粒子 -->
+      <line x1="412" y1="327" x2="370" y2="285" stroke="#ffaa44" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+      <circle cx="366" cy="281" r="3.5" fill="#ddbb99"/>
+      
+      <!-- 右上粒子 -->
+      <line x1="438" y1="327" x2="480" y2="285" stroke="#ffaa44" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+      <circle cx="484" cy="281" r="3.5" fill="#ddbb99"/>
+      
+      <!-- 左下粒子 -->
+      <line x1="412" y1="353" x2="370" y2="395" stroke="#ffaa44" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+      <circle cx="366" cy="399" r="3.5" fill="#ddbb99"/>
+      
+      <!-- 右下粒子 -->
+      <line x1="438" y1="353" x2="480" y2="395" stroke="#ffaa44" stroke-width="1.2" marker-end="url(#arrowhead)"/>
+      <circle cx="484" cy="399" r="3.5" fill="#ddbb99"/>
+    </g>
+    
+    <!-- 说明文字 -->
+    <text x="425" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#ccddee">空间本身在膨胀，</text>
+    <text x="425" y="488" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#ccddee">物质和能量随之扩散</text>
+    <text x="425" y="506" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8899aa">温度逐渐降低</text>
+  </g>
+
+  <!-- ==================== 阶段3：星系形成 (右侧) ==================== -->
+  <g id="stage3">
+    <rect x="570" y="100" width="290" height="480" rx="10" fill="#0a0a2e" stroke="#334466" stroke-width="1" opacity="0.7"/>
+    
+    <text x="715" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffcc66">③ 星系形成</text>
+    <text x="715" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#99aacc">数十亿年后</text>
+    
+    <!-- 多个星系 -->
+    <!-- 星系1 - 左上 -->
+    <g transform="translate(640, 230)">
+      <ellipse cx="0" cy="0" rx="25" ry="8" fill="url(#galaxy1)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+    </g>
+    
+    <!-- 星系2 - 右上 -->
+    <g transform="translate(790, 250)">
+      <ellipse cx="0" cy="0" rx="20" ry="12" fill="url(#galaxy2)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff"/>
+    </g>
+    
+    <!-- 星系3 - 中间 -->
+    <g transform="translate(715, 340)">
+      <ellipse cx="0" cy="0" rx="28" ry="9" fill="url(#galaxy3)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="4.5" fill="#ffffff"/>
+    </g>
+    
+    <!-- 星系4 - 左下 -->
+    <g transform="translate(630, 420)">
+      <ellipse cx="0" cy="0" rx="18" ry="7" fill="url(#galaxy1)" opacity="0.8"/>
+      <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+    </g>
+    
+    <!-- 星系5 - 右下 -->
+    <g transform="translate(800, 440)">
+      <ellipse cx="0" cy="0" rx="22" ry="10" fill="url(#galaxy2)" opacity="0.8"/>
+      <circle cx="0" cy="0" r="3.5" fill="#ffffff"/>
+    </g>
+    
+    <!-- 星系6 - 小星 -->
+    <circle cx="670" cy="310" r="2" fill="#aaccff"/>
+    <circle cx="760" cy="380" r="2.5" fill="#ffddaa"/>
+    <circle cx="700" cy="470" r="1.8" fill="#ccaaff"/>
+    <circle cx="830" cy="320" r="2" fill="#aaccff"/>
+    <circle cx="650" cy="480" r="1.5" fill="#ddccaa"/>
+    
+    <!-- 说明文字 -->
+    <text x="715" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#ccddee">引力使物质聚集，</text>
+    <text x="715" y="538" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#ccddee">形成恒星、行星和星系</text>
+    <text x="715" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#8899aa">宇宙仍在持续膨胀中</text>
+  </g>
+
+  <!-- ==================== 阶段之间的箭头 ==================== -->
+  <!-- 从阶段1到阶段2的箭头 -->
+  <line x1="285" y1="340" x2="295" y2="340" stroke="#ffcc66" stroke-width="2" marker-end="url(#arrowheadWhite)"/>
+  
+  <!-- 从阶段2到阶段3的箭头 -->
+  <line x1="555" y1="340" x2="565" y2="340" stroke="#ffcc66" stroke-width="2" marker-end="url(#arrowheadWhite)"/>
+
+  <!-- ==================== 底部时间轴 ==================== -->
+  <g id="timeline">
+    <line x1="80" y1="610" x2="820" y2="610" stroke="#556688" stroke-width="2"/>
+    
+    <!-- 时间点标记 -->
+    <circle cx="155" cy="610" r="5" fill="#ffcc44"/>
+    <text x="155" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#aabbcc">t = 0</text>
+    
+    <circle cx="425" cy="610" r="5" fill="#ff8844"/>
+    <text x="425" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#aabbcc">t &gt; 0</text>
+    
+    <circle cx="715" cy="610" r="5" fill="#88bbff"/>
+    <text x="715" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#aabbcc">现在</text>
+    
+    <!-- 时间轴标签 -->
+    <text x="450" y="600" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#778899">时间 →</text>
+  </g>
+
+  <!-- ==================== 底部注释框 ==================== -->
+  <rect x="30" y="565" width="840" height="30" rx="5" fill="#111133" stroke="#334466" stroke-width="1"/>
+  <text x="450" y="585" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#99aabb">大爆炸并非一次"爆炸"，而是空间本身的膨胀。宇宙没有中心，也没有边界。</text>
+
+</svg>

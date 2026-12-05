@@ -15,7 +15,9 @@ Last verified: **2026-09-20**.
 | Field | Value |
 |---|---|
 | Registry | `ghcr.io/snailium/llama.cpp-vulkan/llama-vulkan` |
-| Production tag | `:v0.4.1` (also `:stable`) |
+| Production tag | **`:v1.1.1`** (also `:stable`, `:latest`) — digest `sha256:aed8cdd8…`, 2026-12-04 |
+| Rollback point | `:v1.0.0` = `sha256:d14ca282…` (untouched by the v1.1.1 promote) |
+| Previous release | `:v1.0.0` was itself rebuilt on 2026-11-24 (`d14ca282…`) and ships **Mesa 26.3.1~kisak2** — not the 26.2.6 of its 2026-11-13 promotion digest (`1819de69…`). The v1.1.1 promote repointed `:stable` from `c5a7046e…` (the un-promoted `server-m26.3-v1.1.0` candidate). |
 | Entrypoint | image default — **never override it** |
 
 This image ships **both** ANV (Intel) and RADV (AMD) ICDs; the `--device` index
@@ -27,27 +29,66 @@ two targets.
 ## 2. Targets
 
 This image has **two supported targets**, and they do **not** share a config.
-The 7900 XTX's 24 GB is the binding constraint; the B70's 32 GB allows a wider KV.
+The 7900 XTX's 24 GB is the binding constraint on its KV *V*; the B70 runs the SYCL
+production config verbatim (§2.1), which is `q8_0` on both K and V.
 
 | | **B70** (Intel Arc Pro B70) | **7900 XTX** (AMD RX 7900 XTX) |
 |---|---|---|
 | VRAM | 32 GB | **24 GB (24560 MiB)** |
 | `--ctx-size` | **131072** | 131072 |
-| KV `K` (`--cache-type-k`) | **f16** | **q8_0** |
-| KV `V` (`--cache-type-v`) | **f16** | **q4_0** |
-| draft KV `K`/`V` | **f16 / f16**¹ | **q8_0 / q4_0** |
-| MTP draft model | `mtp-...-Q4_0.gguf` | `mtp-...-Q4_0.gguf` |
+| KV `K` (`--cache-type-k`) | **q8_0** | **q8_0** |
+| KV `V` (`--cache-type-v`) | **q8_0** | **q4_0** |
+| draft KV `K`/`V` | **q8_0 / q8_0** | **q8_0 / q4_0** |
+| MTP draft model | `mtp-...-Q8_0.gguf` | `mtp-...-Q4_0.gguf` |
 | `--spec-draft-n-max` | 3 | 4 |
 | `--parallel` | **1** | **1** |
-| mmproj placement | **GPU** (env unset) | **GPU** (env unset) |
+| mmproj placement | **GPU** (`MMPROJ_OFFLOAD=true`) | **GPU** (env unset) |
 | ICD pin | `intel_icd.json` (ANV) | `radeon_icd.json` (RADV) |
-| Measured free VRAM after load | ~6 GB headroom | **720 MiB** |
-| Verification | verified 2026-09-22 (see §6) | **re-verified 2026-10-06** (see §6) |
+| Measured free VRAM after load | see §6 | **~430 MiB** (re-baselined 2026-11-04, see §6) |
+| Verification | see §6 | **re-verified 2026-10-06** (see §6) |
 
-> ¹ **The B70's draft-KV values are stated as f16/f16 because that is what it has in fact
-> been running.** The B70 block historically carried the same misspelled variable described
-> in the note below, so its draft KV silently fell back to the f16 default. The value above
-> is the *observed* state, not a deliberate choice. See §4.1.
+> ¹ **The B70 block mirrors the SYCL production golden value-for-value** (see §2.1). The B70's
+> production path is the SYCL image, so the Vulkan target is validated against *the config the
+> card actually runs in production* — anything else produces numbers that cannot be compared to
+> the card's production baseline and does not describe a configuration anyone deploys.
+
+### 2.1 The B70 block is pinned to the SYCL golden — keep it that way
+
+The B70 has **two** Vulkan/SYCL routes but only **one** production config. The SYCL repo's
+`docs/GOLDEN-CONFIG.md` §3 is the authority for what the card serves; this file's B70 block must
+match it **value for value**, differing only in the backend plumbing:
+
+| Differs by design | Vulkan (this file) | SYCL (production) |
+|---|---|---|
+| device pin | `VK_DRIVER_FILES=…/intel_icd.json` + `LLAMA_ARG_DEVICE=Vulkan0` | `ONEAPI_DEVICE_SELECTOR=level_zero:0` |
+| runtime env | — | `SYCL_CACHE_PERSISTENT=0`, `ZES_ENABLE_SYSMAN=1` |
+
+Everything else — ctx, KV K/V, draft model, draft KV, `spec-draft-n-max`, `flash-attn`,
+`mmproj` placement, `parallel`, and the six sampling values — must be **identical**.
+
+> ⚠️ **Changed 2026-11-04 — the B70 block had drifted from the SYCL golden on five values**,
+> found when a run of this image was compared against the SYCL production config:
+>
+> | Variable | Was (Vulkan) | Now (= SYCL) |
+> |---|---|---|
+> | `CACHE_TYPE_K` / `_V` | `f16` / `f16` | **`q8_0` / `q8_0`** |
+> | `FLASH_ATTN` | `auto` | **`on`** |
+> | `SPEC_DRAFT_MODEL` | `mtp-…-Q4_0.gguf` | **`mtp-…-Q8_0.gguf`** |
+> | `SPEC_DRAFT_CACHE_TYPE_K` / `_V` | *omitted* → f16 default | **`q8_0` / `q8_0`** |
+> | `MMPROJ_OFFLOAD` | *omitted* → true | **`true`** (explicit) |
+>
+> Cause: the block was transcribed from `benchmark/configs/b70-*.md` on 2026-09-20 and never
+> re-synced when the SYCL golden moved to q8_0 KV + the Q8_0 MTP module. The old `f16` choice
+> was justified in this file as "the 32 GB card allows a wider KV" — but *wider* is not the
+> production setting, so it was never a config anyone shipped.
+>
+> ⚠️ **The q8_0 values have not yet been verified on Vulkan** as of this edit; the run that
+> measured them is the one this note was written for. Treat §6 as the verification record.
+>
+> Note this also **frees VRAM**: q8_0 KV at 131072 is roughly half of f16 (≈4.4 GB vs 8.2 GB),
+> and the Q8_0 MTP module is larger than the Q4_0 one (≈3.16 GB vs 1.37 GB), so the net change
+> is a large KV saving and a ~1.8 GB draft cost. Measure it, do not assume it.
+
 
 > ⚠️ **Never run the XTX config on the B70 or vice versa.** They differ in KV
 > precision and mmproj placement; using one on the other card either fails to fit or
@@ -223,22 +264,25 @@ for k in ('top_p','top_k','min_p','presence_penalty','frequency_penalty','repeat
 "
 ```
 
-### B70 — testable config (see §6 for status)
+### B70 — mirror of the SYCL production golden (§2.1)
 
 ```bash
 LLAMA_ARG_MODEL=/models/Qwen3.8-27B-Q4_K_M.gguf
 LLAMA_ARG_MMPROJ=/models/mmproj-Qwen3.8-27B-Q8_0.gguf
+LLAMA_ARG_MMPROJ_OFFLOAD=true
 LLAMA_ARG_IMAGE_MIN_TOKENS=1024
 LLAMA_ARG_DEVICE=Vulkan0
 LLAMA_ARG_N_GPU_LAYERS=999
 LLAMA_ARG_CTX_SIZE=131072
-LLAMA_ARG_CACHE_TYPE_K=f16
-LLAMA_ARG_CACHE_TYPE_V=f16
-LLAMA_ARG_FLASH_ATTN=auto
-LLAMA_ARG_SPEC_DRAFT_MODEL=/models/mtp-Qwen3.8-27B-Q4_0.gguf
+LLAMA_ARG_CACHE_TYPE_K=q8_0
+LLAMA_ARG_CACHE_TYPE_V=q8_0
+LLAMA_ARG_FLASH_ATTN=on
+LLAMA_ARG_SPEC_DRAFT_MODEL=/models/mtp-Qwen3.8-27B-Q8_0.gguf
 LLAMA_ARG_SPEC_TYPE=draft-mtp
 LLAMA_ARG_SPEC_DRAFT_N_MAX=3
 LLAMA_ARG_SPEC_DRAFT_P_MIN=0.1
+LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K=q8_0
+LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V=q8_0
 LLAMA_ARG_REASONING=off
 LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"enable_thinking":false,"preserve_thinking":false}
 LLAMA_ARG_N_PARALLEL=1
@@ -253,13 +297,20 @@ LLAMA_ARG_HOST=0.0.0.0
 LLAMA_ARG_PORT=8080
 ```
 
-Note the absence of `LLAMA_ARG_MMPROJ_OFFLOAD`: the B70 leaves the projector on
-the GPU (see (b) below), so it is simply not set.
-
 With `VK_DRIVER_FILES=/usr/share/vulkan/icd.d/intel_icd.json`.
+
+This block is **value-for-value identical** to the SYCL repo's golden §3 except for the two
+backend-plumbing rows in §2.1. `LLAMA_ARG_MMPROJ_OFFLOAD=true` is written out explicitly here
+rather than left absent: the default already means enabled, but an explicit `true` is what the
+SYCL golden says, and leaving it implicit is how this block drifted in the first place.
 
 > ⚠️ **The six sampling variables need llama.cpp >= b11078** — same floor as the
 > XTX block above. `USE_SAMPLING_FLAGS=1` covers older images.
+
+> **Changed 2026-11-04 — see §2.1.** The block previously ran `f16`/`f16` KV, the `Q4_0` MTP
+> module, `flash-attn auto` and no draft-KV variables at all. All five now match the SYCL
+> production golden. The old block was a transcription of `benchmark/configs/b70-*.md`, not a
+> decision, and it described a configuration the card never serves.
 
 > **Changed 2026-09-22 (B70 block):** three edits, all measured.
 > **(a)** `--ctx-size` 98304 → **131072**, so the B70's ceiling matches the XTX and
@@ -327,8 +378,64 @@ module's 3.16 GB). Dropping the draft KV to q4_0 is the consistent companion cha
 
 | Target | Status |
 |---|---|
-| **7900 XTX** | ✅ Full suite verified 2026-09-16, 2026-09-20 (b11064), 2026-09-22 (b11117, Mesa 26.2.3) and again **2026-10-06 (`v0.6.0`) and 2026-10-16 (`0.7.0-dev`, commit `620d222`)** — 0 crashes throughout. Promoted to `:stable` as **`:v0.7.0`** (digest `e4c6b1d0…`) on 2026-10-16. Decode 70-98 t/s; the 2026-10-16 run measured 80–95 t/s with free VRAM re-confirmed at **720 MiB**. |
-| **B70 (Vulkan)** | ⚠️ **Verified 2026-09-20, twice on 2026-09-22 (b11117), and again 2026-10-16 (`0.7.0-dev`), but still NOT recommended for production *pending re-evaluation*.** Full suite run on 2026-10-16 with **0 crashes, 0 truncation, 0 backend faults**; the B70's Vulkan route is nonetheless not the card's production path (SYCL is). **The ~8x deep-context decode collapse is largely FIXED in b11117**: measured with the `depth_scan.py` A/B — 64 K decode **4.5 → 24.0 t/s (5.3x)**, decay 1k→64k **8.62x → 1.80x**, while prefill/TTFT/acceptance are unchanged (a decode-path fix). `:v0.4.1` (b11064) reproduced the old collapse exactly, so this is not a measurement artifact. See `benchmark/results/2026-09-23-b70-deep-context-collapse-fixed.md`. |
+| **7900 XTX** | ✅ Full suite verified 2026-09-16, 2026-09-20 (b11064), 2026-09-22 (b11117, Mesa 26.2.3) and again **2026-10-06 (`v0.6.0`) and 2026-10-16 (`0.7.0-dev`, commit `620d222`)** — 0 crashes throughout. Promoted to `:stable` as **`:v0.7.0`** (digest `e4c6b1d0…`) on 2026-10-16. Decode 70-98 t/s; the 2026-10-16 run measured 80–95 t/s with free VRAM re-confirmed at **720 MiB**. Re-verified **2026-12-04 (`v1.1.1`, Mesa 26.3.1)**: decode 98.4 (T1) / 112.5 (T2) t/s, acceptance 70.0 / 86.4 %, **1267 MiB free** after load, 0 backend faults. |
+| **B70 (Vulkan)** | ⚠️ **Verified 2026-09-20, twice on 2026-09-22 (b11117), again 2026-10-16 (`0.7.0-dev`), and again 2026-11-04 (`0.9.0-dev`) on the new SYCL-parity block — still NOT recommended for production *pending re-evaluation*.** Full suite run on 2026-10-16 with **0 crashes, 0 truncation, 0 backend faults**; the B70's Vulkan route is nonetheless not the card's production path (SYCL is). **The ~8x deep-context decode collapse is largely FIXED in b11117**: measured with the `depth_scan.py` A/B — 64 K decode **4.5 → 24.0 t/s (5.3x)**, decay 1k→64k **8.62x → 1.80x**, while prefill/TTFT/acceptance are unchanged (a decode-path fix). `:v0.4.1` (b11064) reproduced the old collapse exactly, so this is not a measurement artifact. See `benchmark/results/2026-09-23-b70-deep-context-collapse-fixed.md`. Again on 2026-12-04 (`v1.1.1`): 0 backend faults, T1 44.1 t/s short-context vs **7.4 t/s at agent depth** — the `q8_0`-KV depth collapse this file already records, re-measured end to end. |
+
+> **2026-12-04 — `v1.1.1` verified on both targets and PROMOTED to `:stable`, `:v1.1.1` and `:latest`.**
+> Tested digest **`sha256:aed8cdd80acfc881b04cafad63de85227a17697d706d05faf811f47db9713c6d`**, image created
+> 2026-12-04T10:15Z, llama.cpp **1.1.1-dev (build 1, `1579b02`)**, Mesa **26.3.1~kisak3~r**, loader 1.4.341.0-1.
+> Baseline was the image production actually ran: `:v1.0.0` = `d14ca282…` (2026-11-24), llama.cpp 1.0.0-dev
+> `b1b770d`, Mesa **26.3.1~kisak2** — so **no Mesa version change**, only the kisak build revision (k2→k3).
+> Both cards ran the full battery sequentially against their §2/§4 goldens, read back live (`/props` + loader):
+> ctx 131072, `n_slots=1`, `flash_attn enabled`, 65/65 layers, `cache_k`/`cache_v` as specified, mmproj on
+> `Vulkan0`; XTX free VRAM 1267 MiB, B70 loader leaves 4941 MiB. **Zero backend faults on either card**
+> (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure, no truncation)
+> across ~1 500 requests. Task results: **7900 XTX 5 PASS / 3 FAIL** (A3, V2, V3), **B70 5 PASS / 2 FAIL / 1 not
+> completed** (T2, V2, V3 failed; A3 not completed). **Every failure is model quality or agent strategy and
+> reproduces on `v1.0.0`**: V2 label coverage, V3's load-index misread (`113S`/`T136` for `118S`) plus an asserted
+> brand, B70's prose-wrapped T2, and A3's paged-GeoMet-API loop. Throughput improved on the XTX (T1 98.4,
+> T2 112.5 t/s decode vs the 80–95 recorded for `v1.0.0`). **Gate note:** the letter of the stable rule ("both
+> cards pass") was **not** met and this run did **not** produce a passing A3 on either card (v1.0.0 had a B70 A3
+> pass at 258.6 cm); promotion was taken on an explicit human decision, on the recorded basis that model-quality
+> and agent-strategy failures do not gate and that no backend fault exists in this image. Report:
+> [`benchmark/runs/server-m26.3-v1.1.1-20261204-1005/REPORT.md`](../benchmark/runs/server-m26.3-v1.1.1-20261204-1005/REPORT.md).
+> Also recorded there: a user-suspected GPU-contention check that **disproved contention** — two independent T1
+> runs gave 44.1 / 43.5 t/s on a cleared card, while a depth sweep gave 33.3 t/s @4.7 k, **9.1 t/s @33 k**,
+> 4.6 t/s @38 k, reproducing this file's own 9.5 t/s @32 k for the SYCL-parity block.
+
+> **2026-11-13 — `v1.0.0` verified on both targets on the current image.** 7900 XTX: full battery on the §4 block
+> (KV 3328.00 MiB, draft 774.71 + 208.00 MiB, 676 MiB free after load), 0 backend faults, 5 PASS / 3 FAIL
+> (A3, V2, V3). B70: full battery on the SYCL-parity block (KV 4352.00 MiB, draft 1718.71 + 272.00 MiB, `n_max=3`),
+> 0 backend faults, 5 PASS / 3 FAIL (T2, V2, V3). **Neither §2 nor §4 changed as a result** — both goldens were read
+> back value-for-value from the running servers.
+
+> **2026-11-04 — B70 verified on the SYCL-parity block (`0.9.0-dev`, commit `cd959ba`, Mesa 26.2.6).**
+> Full battery on the corrected §4 block: **0 crashes, 0 OOM, 0 kernel GPU faults, `RestartCount=0`**,
+> self-allocation 28 208 MiB of 32 656 (golden's recorded 28 188 — within 19 MiB), all §2 values read
+> back live (`KV 4352.00 MiB` = q8_0/q8_0, draft `1718.71 MiB` + `272.00 MiB` KV, `flash_attn enabled`,
+> `cache_k=q8_0 cache_v=q8_0`, `n_max=3`, projector on `Vulkan0`). Task results: T1/A2/A3/V1 PASS,
+> **T2** (prose-wrapped SVG), **A1** (1 false-positive Medium of 12), **V2** (invented labels),
+> **V3** (`T113` vs `118S`) FAIL — all model-quality, all reproducing on earlier builds.
+>
+> ⚠️ **The SYCL-parity block costs depth decode on Vulkan — measured, not assumed.** Three-arm
+> `depth_scan.py` A/B on this image, 96 generated tokens per point:
+>
+> | arm | KV | draft | 1 K | 16 K | 32 K | prefill 1K/16K/32K |
+> |---|---|---|---|---|---|---|
+> | **§4 as written** | `q8_0` | Q8_0 | 37.0 | **18.1** | **9.5** | 595 / 355 / 183 |
+> | only KV differs | `f16` | Q8_0 | 41.7 | **33.9** | **21.5** | 606 / 351 / 179 |
+> | previous Vulkan block | `f16` | Q4_0 | 43.8 | 36.2 | 26.5 | 601 / 352 / 179 |
+>
+> **`q8_0` KV costs ~47 % decode at 16 K and ~56 % at 32 K versus `f16`, with no prefill difference**;
+> the Q8_0 draft module costs a further 6–19 % at depth. This is the Vulkan decode attention path
+> paying a per-token dequant cost that scales with context — the same class of effect §5 records for
+> low-precision KV on the XTX.
+>
+> **This is a deliberate trade, and it should stay deliberate:** `q8_0` is kept because the B70's
+> production path is SYCL and dual-target validation is only useful if the Vulkan card runs the
+> config production runs (§2.1). **If the B70 Vulkan route were ever promoted to serving, `f16` KV is
+> the right choice for it** — take the ~2–2.5× depth decode back. Do not switch without recording
+> which of the two the numbers in a report describe.
 
 > **2026-10-16 dual-target promotion (`:v0.7.0`, digest `e4c6b1d0…`).** Both cards completed the
 > battery on `0.7.0-dev` with **zero backend faults**. Failures were all **model-quality** and all
@@ -420,3 +527,7 @@ Do not promote a Vulkan image on B70 evidence alone.
 | 2026-10-06 | **Fixed the draft-KV variable name: `LLAMA_ARG_SPEC_DRAFT_TYPE_K/_V` → `LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K/_V`** (§4), and added a note explaining the flag/env naming mismatch so it is not silently "corrected" back. The old name does not exist upstream and is silently ignored, so a launch built from this file ran the draft KV at its **f16 default** while the doc claimed q4_0 — and on the XTX that is the 24 GB budget this file is tuned against. Confirmed against the image: `grep -aoE 'LLAMA_ARG_SPEC[A-Z_]*' /app/libllama-common.so.0` exposes `…_CACHE_TYPE_K/_V` and **no** `…_TYPE_K/_V`. The same wrong spelling had propagated into the running `xtx-vulkan` container (via the deployed Portainer stack), which was re-applied the same day. **Not a v0.6.0 regression** — checked `v0.5.0`, `b11117`, `b11368`, `v0.6.0` and `llama-vulkan:latest`: all expose only the correct name. Found while validating the sibling SYCL image; see [llama.cpp-sycl-intel-b70#26](https://github.com/snailium/llama.cpp-sycl-intel-b70/issues/26). |
 | **2026-10-06** | **XTX golden re-tuned and re-verified (§2, §4, §6).** Two measured edits: **(a)** `LLAMA_ARG_CACHE_TYPE_K` `q4_0 → q8_0` (V left at q4_0), with the draft KV matched to `q8_0/q4_0`; **(b)** the vision projector moved onto the GPU by **removing** `LLAMA_ARG_MMPROJ_OFFLOAD=false` (the flag defaults to enabled). Net VRAM cost **+720 MiB** — q8_0 K costs +1024 MiB, while the draft KV drop from its accidental f16 default to `q8_0/q4_0` reclaims 304 MiB (single MTP layer: 512 → 208 MiB). **Free VRAM after load: 720 MiB** (was 1264 MiB with mmproj on CPU and the old KV). Measured gain from (b), as a clean single-variable A/B: V1 prefill **53.8 → 478.1 t/s (8.9x)**, TTFT **65.6 → 7.38 s (8.9x)**; V2 **101.8 → 559.9 t/s (5.5x)**, TTFT **10.4 → 1.90 s (5.5x)**. Moving the projector to the GPU also makes vision prefill *reportable* at all — under `--no-mmproj-offload` `prompt_n` is 4 and the ratio is meaningless. Verified stable: `exit=0`, `RestartCount=0`, `OOMKilled=false`, 0 crash signatures, `truncated = 0`. ⚠️ **720 MiB is the thinnest margin in this file** — the 2026-10-04 mmproj-on-GPU point had 1828 MiB with q4_0 KV. It clears the ~0.3 GB workable floor with ~2.3x headroom, but re-measure before layering on another VRAM consumer. |
 | **2026-10-16** | **`v0.7.0` validated dual-target and PROMOTED to `:stable`, `:v0.7.0` and `:latest`.** Digest `sha256:e4c6b1d0d867c215faf86e4319cc7d7fccd284868cec00c96fb6493e10d56e03` (llama.cpp `0.7.0-dev`, commit `620d222`; Mesa **26.2.3 unchanged** — a llama.cpp-only change from `v0.6.0`). Both cards ran the full battery sequentially; **zero backend faults on either card** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring timeout / truncation, no silently dropped config, no throughput collapse). Both goldens in §2/§4 were confirmed live via `/props` and the loader's device/offload state. **The two `server-m*` goldens are unchanged by this run** — nothing in §2/§4 was edited, because both cards' configs were already correct. XTX free VRAM re-confirmed at **720 MiB**; XTX decode 80–95 t/s, B70 40–54 t/s. Failures were all **model-quality, not backend**: V2 invented labels (both cards), V3 read `113S` for `118S` and asserted an unreadable brand (both cards), A2 claimed no GPU on the B70, and A3 mis-delivered a correct figure. **T1 on the XTX failed 1 time in 6** on an identical config — re-tested explicitly, so it is sampling variance rather than a deterministic defect. All of these reproduce on the outgoing `v0.6.0` image. **`:latest` was repointed at the same digest**, having drifted two versions back to `0.5.0-dev` (2026-09-24, older than `:v0.6.0`) because no workflow writes it. Report: [`benchmark/runs/server-m26.2-v0.7.0-20261015-2252/REPORT.md`](../benchmark/runs/server-m26.2-v0.7.0-20261015-2252/REPORT.md). |
+| **2026-11-04** | **B70 block re-synced to the SYCL production golden (§2, §2.1, §4).** Five values had drifted: `CACHE_TYPE_K/_V` `f16 → q8_0`, `FLASH_ATTN` `auto → on`, `SPEC_DRAFT_MODEL` `mtp-…-Q4_0 → mtp-…-Q8_0`, `SPEC_DRAFT_CACHE_TYPE_K/_V` *omitted (→f16)* → `q8_0/q8_0`, and `MMPROJ_OFFLOAD` *omitted* → `true` written explicitly. Root cause: the block was transcribed on 2026-09-20 from `benchmark/configs/b70-*.md` and never re-synced when the SYCL golden moved to q8_0 KV + the Q8_0 MTP module; the `f16` choice was even justified in this file as "the 32 GB card allows a wider KV", but *wider* was never the production setting, so it described a configuration the card does not serve. Found while validating the `server-m26.2-v0.9.0` candidate, where the B70 numbers could not be compared to the card's production baseline because the KV and draft precision differed. **No recorded past result is invalidated** — each was correct *for the config it ran*; they are simply not comparable to SYCL production, and §2.1 now makes that structural. **The q8_0 values were verified on Vulkan in the same run** (see §6). |
+| **2026-11-12** | **`v0.9.0` PROMOTED to `:stable`, `:v0.9.0` and `:latest`.** Tested digest `sha256:001928af44af44c0b9b865205864a6bc5690f484039ce21038d23fcf767a2fc9` (llama.cpp `0.9.0-dev`, commit `cd959ba`; **Mesa 26.2.5 → 26.2.6** — a patch bump inside the 26.2 pin, moving together with the llama.cpp bump so the two are confounded in every number below). Both cards ran the full battery sequentially against their golden configs, read back live. **Zero backend faults on either card** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure, no kernel GPU events); both production containers restored and verified through the router. Task results: 7900 XTX 5 PASS / 3 FAIL (T2 prose-wrapped, V2 invented labels, V3 `T180` vs `118S`), B70 4 PASS / 4 FAIL (adds A1, one false-positive Medium of 12). **Every T2/V2/V3 failure is model-quality and reproduces on v0.8.0**; A3 improved on both cards (258.6 cm, correct unit, sourced). **Gate note:** the letter of the stable rule ("both cards pass") was **not** met — the promotion was taken on the explicit decision that the **B70 does not gate**, because its production path is SYCL and its Vulkan route is measurably slower there. That is a human policy call, recorded here rather than presented as a technical pass. |
+| **2026-11-13** | **`v1.0.0` PROMOTED to `:stable`, `:v1.0.0` and `:latest`.** Tested digest `sha256:1819de69ce5645efce362e64a64e2fabd3340684e5eeb4e45fa7f03f8025e1d0` (llama.cpp `1.0.0-dev`, build 1, commit `b1b770d`; **Mesa 26.2.6 unchanged** — a single-variable llama.cpp change, cleaner than the v0.9.0 run where a Mesa 26.2.5→26.2.6 bump rode along). Both cards ran the full battery sequentially against their §2/§4 goldens, read back live (`/props` + loader): ctx 131072, `n_slots=1`, `flash_attn enabled`, 65/65 layers, mmproj on `Vulkan0`, XTX free VRAM 676 MiB. **Zero backend faults on either card** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure / kernel GPU event, no truncation). Task results: **7900 XTX 5 PASS / 3 FAIL** (A3, V2, V3), **B70 5 PASS / 3 FAIL** (T2, V2, V3). **Every failure is model quality, not backend**: V2/V3 reproduce across earlier images (invented labels; load index `T136`/`T183` vs `118S`; brand asserted that the photo does not show); T2 is prose-wrapped on the B70 and clean on the XTX this run (sampling variance — the XTX failed T2 on v0.9.0); the XTX A3 queried station **6106003 (Kanata)**, whose window records carry null `TOTAL_SNOW`, and wrongly concluded the source was empty, while the B70 queried **6106001 (OTTAWA INTL A)** and returned **258.6 cm**, reproducing the independently verified #30 value. **Gate note:** the letter of the stable rule ("both cards pass") was **not** met; promotion was taken on the explicit v0.9.0 precedent — model-quality failures do not gate, and the B70's Vulkan route is non-gating because the card's production path is SYCL. Production `xtx-vulkan` was repointed from `:latest` to **`:v1.0.0`** in the `llm_backends` stack (file version 33) and verified end-to-end through SMG (both workers `ready`, routed completion OK). Also recorded for the procedure: a `b70-sycl` **exit-0 restart does not increment `RestartCount`**, so that check misses a clean stop/start. |
+| **2026-12-04** | **`v1.1.1` PROMOTED to `:stable`, `:v1.1.1` and `:latest`.** Tested digest `sha256:aed8cdd80acfc881b04cafad63de85227a17697d706d05faf811f47db9713c6d` (llama.cpp `1.1.1-dev`, build 1, `1579b02`; **Mesa 26.3.1~kisak3~r** — the Mesa *version* was unchanged from the deployed `:v1.0.0` `d14ca282…` build, which already ran 26.3.1~kisak2, so this is a llama.cpp + PPA-revision change only). Both cards ran the full battery sequentially against their §2/§4 goldens, read back live; **zero backend faults** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure / truncation) over ~1 500 requests. 7900 XTX **5 PASS / 3 FAIL** (A3, V2, V3), B70 **5 PASS / 2 FAIL / 1 not completed** (T2, V2, V3; A3 not completed). All failures are model-quality or agent-strategy and reproduce on `v1.0.0`. **§1 corrected:** it had recorded `:v1.0.0` as `1819de69…`/Mesa 26.2.6, which was two builds stale — the tag was rebuilt on 2026-11-24 (`d14ca282…`, Mesa 26.3.1~kisak2) and `:stable` had meanwhile drifted onto the un-promoted `server-m26.3-v1.1.0` candidate (`c5a7046e…`). **Gate note:** the letter of the stable rule was not met and no A3 passed on either card this run; the promote was an explicit human decision recorded as such. Report: [`benchmark/runs/server-m26.3-v1.1.1-20261204-1005/REPORT.md`](../benchmark/runs/server-m26.3-v1.1.1-20261204-1005/REPORT.md). |

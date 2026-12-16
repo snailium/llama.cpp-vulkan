@@ -69,9 +69,23 @@ jobs:
           UBUNTU="${{ vars.UBUNTU_VERSION }}"
           [ -n "$UBUNTU" ] || { echo "ERR: repo variable UBUNTU_VERSION is not set" >&2; exit 1; }
           # The PPA dists index is keyed by Ubuntu series codename (resolute, noble),
-          # not the numeric version. Resolve via /etc/os-release in a throwaway
-          # container of the exact base image the Dockerfile builds on.
-          CODE=$(docker run --rm "ubuntu:${UBUNTU}" cat /etc/os-release | awk -F= '/^VERSION_CODENAME/{print $2}')
+          # not the numeric version. Resolve via the official meta-release file, not a
+          # throwaway container: pulling ubuntu:${UBUNTU} from Docker Hub on a
+          # GitHub-hosted runner failed twice on 2026-12-16 ("authentication required -
+          # incorrect username or password", then "failed to authorize") because
+          # anonymous pulls share the runner egress address, and that pull exists only
+          # to read VERSION_CODENAME from /etc/os-release. meta-release is a plain
+          # static file that maps Version: 26.04.1 LTS -> Dist: resolute. The static
+          # table below is the offline fallback for a network blip on that host.
+          CODE=$(curl -sf --max-time 60 https://changelogs.ubuntu.com/meta-release \
+            | awk -v v="$UBUNTU" '/^Dist:/{d=$2} /^Version:/{if (index($2, v)==1) {print d; exit}}')
+          if [ -z "$CODE" ]; then
+            case "$UBUNTU" in
+              24.04) CODE=noble ;;
+              26.04) CODE=resolute ;;
+              26.10) CODE=stonking ;;
+            esac
+          fi
           [ -n "$CODE" ] || { echo "ERR: could not resolve codename for ubuntu:${UBUNTU}" >&2; exit 1; }
           # Fetch the PPA index and extract mesa-vulkan-drivers. If the series'
           # amd64 index is empty or lacks the package (kisak has only *preliminary*

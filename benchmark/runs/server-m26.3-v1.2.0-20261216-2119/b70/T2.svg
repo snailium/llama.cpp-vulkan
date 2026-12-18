@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <defs>
+    <!-- 径向渐变：爆炸核心 -->
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe6"/>
+      <stop offset="30%" stop-color="#ffd54f"/>
+      <stop offset="70%" stop-color="#ff7043"/>
+      <stop offset="100%" stop-color="#d84315" stop-opacity="0.2"/>
+    </radialGradient>
+
+    <!-- 径向渐变：星云 -->
+    <radialGradient id="nebula" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c4dff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#311b92" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 径向渐变：背景深空 -->
+    <radialGradient id="bgSpace" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#1a237e"/>
+      <stop offset="60%" stop-color="#0d1b4f"/>
+      <stop offset="100%" stop-color="#050816"/>
+    </radialGradient>
+
+    <!-- 线性渐变：时间轴 -->
+    <linearGradient id="timeAxis" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5722"/>
+      <stop offset="100%" stop-color="#4fc3f7"/>
+    </linearGradient>
+
+    <!-- 发光滤镜 -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 箭头标记 -->
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4fc3f7"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="900" height="700" fill="url(#bgSpace)"/>
+
+  <!-- 装饰星星 -->
+  <g fill="#ffffff">
+    <circle cx="80" cy="80" r="1.5" opacity="0.8"/>
+    <circle cx="200" cy="50" r="1" opacity="0.6"/>
+    <circle cx="350" cy="90" r="2" opacity="0.9"/>
+    <circle cx="500" cy="40" r="1.2" opacity="0.7"/>
+    <circle cx="650" cy="70" r="1.8" opacity="0.85"/>
+    <circle cx="800" cy="50" r="1" opacity="0.6"/>
+    <circle cx="120" cy="200" r="1.3" opacity="0.7"/>
+    <circle cx="780" cy="180" r="1.5" opacity="0.8"/>
+    <circle cx="60" cy="400" r="1" opacity="0.5"/>
+    <circle cx="850" cy="350" r="1.2" opacity="0.7"/>
+    <circle cx="100" cy="600" r="1.5" opacity="0.6"/>
+    <circle cx="820" cy="620" r="1" opacity="0.5"/>
+    <circle cx="450" cy="120" r="1" opacity="0.6"/>
+    <circle cx="300" cy="650" r="1.3" opacity="0.7"/>
+    <circle cx="600" cy="640" r="1" opacity="0.5"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="450" y="50" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="32" font-weight="bold" fill="#ffffff">宇宙大爆炸理论</text>
+  <text x="450" y="80" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="16" fill="#b0bec5">The Big Bang Theory</text>
+
+  <!-- ============ 阶段1：奇点 ============ -->
+  <g transform="translate(120, 220)">
+    <!-- 核心光点 -->
+    <circle cx="0" cy="0" r="35" fill="url(#coreGlow)" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+
+    <!-- 标签 -->
+    <text x="0" y="60" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffd54f">① 奇点</text>
+    <text x="0" y="80" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#eceff1">t = 0</text>
+    <text x="0" y="96" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">无限密度与温度</text>
+    <text x="0" y="112" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">时空起点</text>
+
+    <!-- 向右箭头 -->
+    <line x1="45" y1="0" x2="95" y2="0" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ============ 阶段2：暴胀 ============ -->
+  <g transform="translate(320, 220)">
+    <!-- 扩张的环 -->
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#ff8a65" stroke-width="1.5" opacity="0.4"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#ffab91" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="0" cy="0" r="25" fill="url(#coreGlow)" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+
+    <!-- 向外的小箭头表示扩张 -->
+    <g stroke="#ff8a65" stroke-width="1.5" opacity="0.7">
+      <line x1="30" y1="0" x2="42" y2="0" marker-end="url(#arrow)"/>
+      <line x1="-30" y1="0" x2="-42" y2="0" marker-end="url(#arrow)"/>
+      <line x1="0" y1="30" x2="0" y2="42" marker-end="url(#arrow)"/>
+      <line x1="0" y1="-30" x2="0" y2="-42" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- 标签 -->
+    <text x="0" y="65" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ff8a65">② 暴胀</text>
+    <text x="0" y="85" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#eceff1">t ≈ 10⁻³⁶ s</text>
+    <text x="0" y="101" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">指数级快速膨胀</text>
+    <text x="0" y="117" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">宇宙均匀化</text>
+
+    <!-- 向右箭头 -->
+    <line x1="55" y1="0" x2="105" y2="0" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ============ 阶段3：原初核合成 ============ -->
+  <g transform="translate(520, 220)">
+    <!-- 星云背景 -->
+    <circle cx="0" cy="0" r="55" fill="url(#nebula)"/>
+
+    <!-- 粒子/原子表示 -->
+    <g filter="url(#glow)">
+      <!-- 氢原子 -->
+      <circle cx="-20" cy="-15" r="4" fill="#4fc3f7"/>
+      <circle cx="-20" cy="-15" r="8" fill="none" stroke="#4fc3f7" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- 氦原子 -->
+      <circle cx="15" cy="-20" r="5" fill="#ffca28"/>
+      <circle cx="15" cy="-20" r="9" fill="none" stroke="#ffca28" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- 氢原子 -->
+      <circle cx="25" cy="15" r="4" fill="#4fc3f7"/>
+      <circle cx="25" cy="15" r="8" fill="none" stroke="#4fc3f7" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- 氦原子 -->
+      <circle cx="-25" cy="20" r="5" fill="#ffca28"/>
+      <circle cx="-25" cy="20" r="9" fill="none" stroke="#ffca28" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- 中心 -->
+      <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+    </g>
+
+    <!-- 标签 -->
+    <text x="0" y="75" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#ffca28">③ 核合成</text>
+    <text x="0" y="95" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#eceff1">t ≈ 3 min – 20 min</text>
+    <text x="0" y="111" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">形成氢、氦等轻元素</text>
+    <text x="0" y="127" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">宇宙等离子体</text>
+
+    <!-- 向右箭头 -->
+    <line x1="65" y1="0" x2="115" y2="0" stroke="#4fc3f7" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ============ 阶段4：复合与退耦 ============ -->
+  <g transform="translate(720, 220)">
+    <!-- 更暗淡的星云 -->
+    <circle cx="0" cy="0" r="60" fill="url(#nebula)" opacity="0.5"/>
+
+    <!-- 中性原子 + 光子 -->
+    <g filter="url(#glow)">
+      <!-- 中性原子 -->
+      <circle cx="-25" cy="-10" r="4" fill="#80cbc4"/>
+      <circle cx="10" cy="-25" r="3.5" fill="#80cbc4"/>
+      <circle cx="30" cy="10" r="4" fill="#80cbc4"/>
+      <circle cx="-15" cy="25" r="3.5" fill="#80cbc4"/>
+
+      <!-- 光子（小波浪线表示光） -->
+      <g stroke="#fff9c4" stroke-width="1.5" fill="none" opacity="0.9">
+        <path d="M -40,-30 q 3,-4 6,0 q 3,4 6,0"/>
+        <path d="M 40,-15 q 3,-4 6,0 q 3,4 6,0"/>
+        <path d="M 20,35 q 3,-4 6,0 q 3,4 6,0"/>
+      </g>
+    </g>
+
+    <!-- 标签 -->
+    <text x="0" y="80" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#80cbc4">④ 退耦</text>
+    <text x="0" y="100" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#eceff1">t ≈ 38 万年</text>
+    <text x="0" y="116" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">原子形成，光自由传播</text>
+    <text x="0" y="132" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">宇宙微波背景辐射</text>
+  </g>
+
+  <!-- ============ 时间轴 ============ -->
+  <g transform="translate(100, 420)">
+    <line x1="0" y1="0" x2="700" y2="0" stroke="url(#timeAxis)" stroke-width="3"/>
+
+    <!-- 时间点标记 -->
+    <circle cx="0" cy="0" r="6" fill="#ff5722"/>
+    <text x="0" y="-15" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#ffffff">t=0</text>
+
+    <circle cx="140" cy="0" r="6" fill="#ff8a65"/>
+    <text x="140" y="-15" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#ffffff">暴胀</text>
+
+    <circle cx="300" cy="0" r="6" fill="#ffca28"/>
+    <text x="300" y="-15" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#ffffff">核合成</text>
+
+    <circle cx="480" cy="0" r="6" fill="#80cbc4"/>
+    <text x="480" y="-15" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#ffffff">退耦</text>
+
+    <circle cx="700" cy="0" r="6" fill="#4fc3f7"/>
+    <text x="700" y="-15" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#ffffff">今天</text>
+
+    <!-- 时间轴标签 -->
+    <text x="350" y="30" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="14" fill="#b0bec5">时间 →（约 138 亿年）</text>
+  </g>
+
+  <!-- ============ 下方：宇宙膨胀示意 ============ -->
+  <g transform="translate(450, 560)">
+    <text x="0" y="-50" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="18" font-weight="bold" fill="#ffffff">宇宙膨胀示意图</text>
+
+    <!-- 网格表示空间 -->
+    <g stroke="#5c6bc0" stroke-width="0.8" opacity="0.4">
+      <!-- 垂直线 -->
+      <line x1="-200" y1="-30" x2="-200" y2="30"/>
+      <line x1="-100" y1="-30" x2="-100" y2="30"/>
+      <line x1="0" y1="-30" x2="0" y2="30"/>
+      <line x1="100" y1="-30" x2="100" y2="30"/>
+      <line x1="200" y1="-30" x2="200" y2="30"/>
+      <!-- 水平线 -->
+      <line x1="-200" y1="-30" x2="200" y2="-30"/>
+      <line x1="-200" y1="0" x2="200" y2="0"/>
+      <line x1="-200" y1="30" x2="200" y2="30"/>
+    </g>
+
+    <!-- 星系点（小） -->
+    <circle cx="-150" cy="-15" r="4" fill="#ffd54f"/>
+    <circle cx="-50" cy="10" r="4" fill="#ffd54f"/>
+    <circle cx="50" cy="-10" r="4" fill="#ffd54f"/>
+    <circle cx="150" cy="15" r="4" fill="#ffd54f"/>
+
+    <!-- 星系点（大 - 表示膨胀后） -->
+    <circle cx="-220" cy="-25" r="6" fill="#ffab91" filter="url(#glow)"/>
+    <circle cx="-70" cy="18" r="6" fill="#ffab91" filter="url(#glow)"/>
+    <circle cx="70" cy="-18" r="6" fill="#ffab91" filter="url(#glow)"/>
+    <circle cx="220" cy="25" r="6" fill="#ffab91" filter="url(#glow)"/>
+
+    <!-- 扩张箭头 -->
+    <g stroke="#4fc3f7" stroke-width="1.5" opacity="0.8">
+      <line x1="-150" y1="-15" x2="-210" y2="-23" marker-end="url(#arrow)"/>
+      <line x1="-50" y1="10" x2="-65" y2="16" marker-end="url(#arrow)"/>
+      <line x1="50" y1="-10" x2="65" y2="-16" marker-end="url(#arrow)"/>
+      <line x1="150" y1="15" x2="210" y2="23" marker-end="url(#arrow)"/>
+    </g>
+
+    <!-- 说明 -->
+    <text x="-185" y="-45" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">早期</text>
+    <text x="195" y="45" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#b0bec5">现在</text>
+  </g>
+
+  <!-- ============ 底部注释 ============ -->
+  <rect x="50" y="640" width="800" height="45" rx="8" ry="8" fill="#1a237e" opacity="0.6"/>
+  <text x="450" y="662" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="13" fill="#eceff1">大爆炸理论认为：宇宙起源于约138亿年前的一个极高密度、极高温度的状态，</text>
+  <text x="450" y="678" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="13" fill="#eceff1">此后不断膨胀和冷却，形成了今天我们所观测到的宇宙。</text>
+
+</svg>

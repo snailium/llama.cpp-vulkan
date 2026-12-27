@@ -1,0 +1,41 @@
+[
+  {
+    "task": "t1_html",
+    "verdict": "PASS",
+    "checks": {
+      "finish_reason == stop": true,
+      "balanced": true,
+      "html/head/body": true,
+      "ends at </html>": true
+    },
+    "prompt_n": 43,
+    "completion_n": 3913,
+    "prefill_tps": 180.0,
+    "ttft_s": 0.517,
+    "decode_tps": 95.92,
+    "draft_n": 4284,
+    "accept_pct": 66.32,
+    "K": 4,
+    "out_len": 11513
+  },
+  {
+    "task": "t2_svg",
+    "verdict": "PASS",
+    "checks": {
+      "finish_reason == stop": true,
+      "well-formed XML": true,
+      "single svg root": true,
+      "has viewBox": true,
+      "ends at </svg>": true
+    },
+    "prompt_n": 32,
+    "completion_n": 7718,
+    "prefill_tps": 114.4,
+    "ttft_s": 0.418,
+    "decode_tps": 112.41,
+    "draft_n": 7008,
+    "accept_pct": 85.12,
+    "K": 4,
+    "out_len": 18245
+  }
+]

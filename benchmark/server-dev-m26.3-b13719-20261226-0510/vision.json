@@ -1,0 +1,38 @@
+[
+  {
+    "task": "v1",
+    "prompt_n": 2125,
+    "completion_n": 751,
+    "prefill_tps": 465.6,
+    "ttft_s": 4.564,
+    "decode_tps": 80.39,
+    "draft_n": 984,
+    "accept_pct": 51.22,
+    "K": 4,
+    "out_len": 1227
+  },
+  {
+    "task": "v2",
+    "prompt_n": 1064,
+    "completion_n": 2012,
+    "prefill_tps": 672.5,
+    "ttft_s": 1.582,
+    "decode_tps": 82.27,
+    "draft_n": 2616,
+    "accept_pct": 51.87,
+    "K": 4,
+    "out_len": 3381
+  },
+  {
+    "task": "v3",
+    "prompt_n": 2154,
+    "completion_n": 481,
+    "prefill_tps": 700.7,
+    "ttft_s": 3.074,
+    "decode_tps": 70.5,
+    "draft_n": 728,
+    "accept_pct": 40.93,
+    "K": 4,
+    "out_len": 817
+  }
+]

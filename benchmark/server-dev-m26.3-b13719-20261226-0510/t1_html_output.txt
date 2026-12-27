@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公元996年 - 1024年 世界大事记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimSun", serif;
+            background-color: #f5f1e8;
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #8b4513, #a0522d);
+            color: #fff;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #8b4513;
+            border-radius: 2px;
+        }
+
+        .event {
+            position: relative;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background-color: #fff;
+            border-left: 4px solid #8b4513;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .event::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 20px;
+            width: 14px;
+            height: 14px;
+            background-color: #a0522d;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px #8b4513;
+        }
+
+        .event-year {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 8px;
+        }
+
+        .event-title {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #5a2d0c;
+            margin-bottom: 5px;
+        }
+
+        .event-desc {
+            font-size: 1em;
+            color: #444;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #e8dcc8;
+            border-radius: 6px;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .event {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>公元996年 — 1024年 世界大事记</h1>
+            <p>跨越欧亚大陆的重大历史事件回顾</p>
+        </header>
+
+        <div class="timeline">
+
+            <!-- 996年 -->
+            <div class="event">
+                <div class="event-year">公元996年</div>
+                <div class="event-title">宋真宗即位</div>
+                <div class="event-desc">北宋太宗赵光义去世，其子赵恒（宋真宗）即位。此后北宋进入相对和平时期，但也埋下了对辽国妥协的种子。</div>
+            </div>
+
+            <!-- 997年 -->
+            <div class="event">
+                <div class="event-year">公元997年</div>
+                <div class="event-title">北宋改革赋税制度</div>
+                <div class="event-desc">宋真宗在位初期，继续推行王安石之前的财政整顿措施，加强中央集权，巩固统治基础。</div>
+            </div>
+
+            <!-- 998年 -->
+            <div class="event">
+                <div class="event-year">公元998年</div>
+                <div class="event-title">拜占庭帝国与塞尔柱突厥冲突加剧</div>
+                <div class="event-desc">塞尔柱突厥人开始向安纳托利亚地区扩张，对拜占庭帝国的东部边境构成日益严重的威胁。</div>
+            </div>
+
+            <!-- 999年 -->
+            <div class="event">
+                <div class="event-year">公元999年</div>
+                <div class="event-title">欧洲千禧年恐慌</div>
+                <div class="event-desc">随着公元1000年的临近，欧洲各地弥漫着对世界末日的恐惧。教会努力安抚民众，这一事件深刻影响了中世纪欧洲的宗教文化和社会心态。</div>
+            </div>
+
+            <!-- 1000年 -->
+            <div class="event">
+                <div class="event-year">公元1000年</div>
+                <div class="event-title">千年纪元到来</div>
+                <div class="event-desc">人类进入公元第一千个年头。这一时间节点在西方文化中具有特殊意义，标志着中世纪盛期的开端。</div>
+            </div>
+
+            <!-- 1001年 -->
+            <div class="event">
+                <div class="event-year">公元1001年</div>
+                <div class="event-title">北宋与辽国边境摩擦</div>
+                <div class="event-desc">宋辽之间在边境地区发生多次小规模冲突，双方军队对峙，局势紧张但尚未爆发大规模战争。</div>
+            </div>
+
+            <!-- 1002年 -->
+            <div class="event">
+                <div class="event-year">公元1002年</div>
+                <div class="event-title">北宋加强军事防御</div>
+                <div class="event-desc">面对北方辽国的威胁，宋真宗下令加固北部边防，增派兵力，并整顿禁军。</div>
+            </div>
+
+            <!-- 1003年 -->
+            <div class="event">
+                <div class="event-year">公元1003年</div>
+                <div class="event-title">契丹辽国内部权力斗争</div>
+                <div class="event-desc">辽国（契丹）宫廷内部发生权力更迭，耶律贤（辽太宗/辽世宗）时期的政治动荡延续，影响了辽国的对外政策。</div>
+            </div>
+
+            <!-- 1004年 -->
+            <div class="event">
+                <div class="event-year">公元1004年</div>
+                <div class="event-title">澶州之战（澶渊之盟前夕）</div>
+                <div class="event-desc">辽圣宗耶律隆绪率大军南下进攻北宋，深入至澶州（今河南濮阳）。宋真宗在寇准力劝下亲征至澶州，宋军士气大振，辽军因孤军深入、粮草不继而退兵。</div>
+            </div>
+
+            <!-- 1005年 -->
+            <div class="event">
+                <div class="event-year">公元1005年</div>
+                <div class="event-title">澶渊之盟签订</div>
+                <div class="event-desc">宋辽双方签订《澶渊之盟》，北宋每年向辽国缴纳"岁币"（银十万两、绢二十万匹），两国约为兄弟之国，此后近百年间维持了相对和平的局面。</div>
+            </div>
+
+            <!-- 1006年 -->
+            <div class="event">
+                <div class="event-year">公元1006年</div>
+                <div class="event-title">北宋经济文化繁荣</div>
+                <div class="event-desc">澶渊之盟后，北宋社会安定，商业贸易蓬勃发展，开封成为当时世界上最大的城市之一，文化、科技达到高峰。</div>
+            </div>
+
+            <!-- 1007年 -->
+            <div class="event">
+                <div class="event-year">公元1007年</div>
+                <div class="event-title">北宋改革科举制度</div>
+                <div class="event-desc">宋真宗进一步改革科举取士制度，扩大录取名额，重视文官选拔，促进了宋代文人政治的发展。</div>
+            </div>
+
+            <!-- 1008年 -->
+            <div class="event">
+                <div class="event-year">公元1008年</div>
+                <div class="event-title">欧洲修道院运动持续发展</div>
+                <div class="event-desc">中世纪欧洲的修道院继续发挥教育、文化传播和农业开发的重要作用，本笃会等修会势力不断扩大。</div>
+            </div>
+
+            <!-- 1009年 -->
+            <div class="event">
+                <div class="event-year">公元1009年</div>
+                <div class="event-title">北宋与高丽交往密切</div>
+                <div class="event-desc">宋真宗时期，北宋与高丽保持友好的外交关系，双方在贸易、文化等方面交流频繁。</div>
+            </div>
+
+            <!-- 1010年 -->
+            <div class="event">
+                <div class="event-year">公元1010年</div>
+                <div class="event-title">北宋编修《太平御览》完成</div>
+                <div class="event-desc">宋太宗时期启动的大型类书《太平御览》于这一年前后基本完成，共一千卷，是中国古代重要的百科全书式著作。</div>
+            </div>
+
+            <!-- 1011年 -->
+            <div class="event">
+                <div class="event-year">公元1011年</div>
+                <div class="event-title">拜占庭帝国收复部分失地</div>
+                <div class="event-desc">拜占庭皇帝巴西尔二世开始对巴尔干半岛的保加利亚第一帝国发动大规模军事行动，逐步收复被保加利亚占领的领土。</div>
+            </div>
+
+            <!-- 1012年 -->
+            <div class="event">
+                <div class="event-year">公元1012年</div>
+                <div class="event-title">北宋海外贸易发展</div>
+                <div class="event-desc">广州、泉州等港口城市的海外贸易日益繁荣，与东南亚、印度乃至阿拉伯地区的商业往来更加活跃。</div>
+            </div>
+
+            <!-- 1013年 -->
+            <div class="event">
+                <div class="event-year">公元1013年</div>
+                <div class="event-title">北宋加强海防建设</div>
+                <div class="event-desc">随着海外贸易的发展，北宋政府开始重视海上安全，加强沿海地区的军事防御和港口管理。</div>
+            </div>
+
+            <!-- 1014年 -->
+            <div class="event">
+                <div class="event-year">公元1014年</div>
+                <div class="event-title">欧洲封建制度进一步巩固</div>
+                <div class="event-desc">中世纪欧洲的封建等级制度在这一时期得到进一步确立，领主与附庸之间的关系更加规范化。</div>
+            </div>
+
+            <!-- 1015年 -->
+            <div class="event">
+                <div class="event-year">公元1015年</div>
+                <div class="event-title">北宋整顿吏治</div>
+                <div class="event-desc">宋真宗继续推行官员考核和廉政建设措施，试图提高行政效率，减少腐败现象。</div>
+            </div>
+
+            <!-- 1016年 -->
+            <div class="event">
+                <div class="event-year">公元1016年</div>
+                <div class="event-title">拜占庭帝国击败保加利亚</div>
+                <div class="event-desc">拜占庭皇帝巴西尔二世在多次战役中逐步击溃保加利亚军队，为最终消灭保加利亚第一帝国奠定基础。</div>
+            </div>
+
+            <!-- 1017年 -->
+            <div class="event">
+                <div class="event-year">公元1017年</div>
+                <div class="event-title">北宋科技发展</div>
+                <div class="event-desc">宋代在印刷术、火药、指南针等领域继续取得进展，为后来的技术革新奠定了基础。</div>
+            </div>
+
+            <!-- 1018年 -->
+            <div class="event">
+                <div class="event-year">公元1018年</div>
+                <div class="event-title">辽国与北宋关系稳定</div>
+                <div class="event-desc">澶渊之盟签订后，宋辽边境维持和平状态，双方通过榷场进行贸易往来，促进了经济文化交流。</div>
+            </div>
+
+            <!-- 1019年 -->
+            <div class="event">
+                <div class="event-year">公元1019年</div>
+                <div class="event-title">欧洲大学萌芽出现</div>
+                <div class="event-desc">中世纪欧洲的学术机构开始向早期大学形态过渡，巴黎、博洛尼亚等地的学者聚集为后来的大学建立奠定基础。</div>
+            </div>
+
+            <!-- 1020年 -->
+            <div class="event">
+                <div class="event-year">公元1020年</div>
+                <div class="event-title">北宋文化繁荣</div>
+                <div class="event-desc">宋代文学、艺术、哲学在这一时期蓬勃发展，儒学思想进一步深化，为后来的理学兴起准备了土壤。</div>
+            </div>
+
+            <!-- 1021年 -->
+            <div class="event">
+                <div class="event-year">公元1021年</div>
+                <div class="event-title">北宋与西域交流</div>
+                <div class="event-desc">通过丝绸之路，北宋与中亚、西域各国的贸易和文化交流继续进行，佛教文化对宋代社会影响深远。</div>
+            </div>
+
+            <!-- 1022年 -->
+            <div class="event">
+                <div class="event-year">公元1022年</div>
+                <div class="event-title">拜占庭帝国消灭保加利亚第一帝国</div>
+                <div class="event-desc">拜占庭皇帝巴西尔二世最终击败保加利亚沙皇萨穆伊尔，灭亡了保加利亚第一帝国，重新统一巴尔干半岛大部分地区。巴西尔二世因此被称为"保加利亚屠夫"。</div>
+            </div>
+
+            <!-- 1023年 -->
+            <div class="event">
+                <div class="event-year">公元1023年</div>
+                <div class="event-title">北宋财政改革</div>
+                <div class="event-desc">宋真宗晚期，面对日益增长的财政支出（包括岁币、军费等），朝廷开始探索新的财源和理财措施。</div>
+            </div>
+
+            <!-- 1024年 -->
+            <div class="event">
+                <div class="event-year">公元1024年</div>
+                <div class="event-title">北宋社会转型</div>
+                <div class="event-desc">这一时期，北宋社会正经历从传统农业社会向更加商业化、城市化社会的转变，市民文化开始兴起，为宋代文明的黄金时代拉开序幕。</div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>注：以上事件基于历史记载整理，部分细节可能因史料差异而有所不同。</p>
+            <p>公元996年 — 1024年 · 世界大事记</p>
+        </footer>
+    </div>
+</body>
+</html>

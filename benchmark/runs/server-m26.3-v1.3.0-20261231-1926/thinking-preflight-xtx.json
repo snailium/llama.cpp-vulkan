@@ -1,0 +1,202 @@
+{
+  "probed_at": "2027-01-01T20:40:47Z",
+  "base_url": "http://192.168.111.101:18091/v1",
+  "model": "/models/Qwen3.8-27B-Q4_K_M.gguf",
+  "probe_prompt": "Reply with exactly one word: OK",
+  "max_tokens": 1024,
+  "baseline": [
+    {
+      "status": 200,
+      "wall_s": 2.436,
+      "finish_reason": "stop",
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "reasoning_tokens": null,
+      "reasoning_chars": 0,
+      "content_chars": 2,
+      "content_head": "OK",
+      "reasoning_head": ""
+    },
+    {
+      "status": 200,
+      "wall_s": 0.236,
+      "finish_reason": "stop",
+      "prompt_tokens": 19,
+      "completion_tokens": 2,
+      "reasoning_tokens": null,
+      "reasoning_chars": 0,
+      "content_chars": 2,
+      "content_head": "OK",
+      "reasoning_head": ""
+    }
+  ],
+  "baseline_signal": 2,
+  "baseline_signal_source": "completion_tokens_proxy",
+  "baseline_has_reasoning": false,
+  "no_limiter_needed": true,
+  "probes": [
+    {
+      "id": "chat_template_kwargs.enable_thinking_false",
+      "mechanism": "chat_template_kwargs.enable_thinking",
+      "true_off": true,
+      "semantics": "true off via chat_template_kwargs",
+      "fields": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.2,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    },
+    {
+      "id": "enable_thinking_false_top_level",
+      "mechanism": "enable_thinking (top-level)",
+      "true_off": true,
+      "semantics": "true off via top-level enable_thinking",
+      "fields": {
+        "enable_thinking": false
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.203,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    },
+    {
+      "id": "reasoning_effort_none",
+      "mechanism": "reasoning_effort",
+      "true_off": true,
+      "semantics": "true off via reasoning_effort=none",
+      "fields": {
+        "reasoning_effort": "none"
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.202,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    },
+    {
+      "id": "reasoning_effort_off",
+      "mechanism": "reasoning_effort",
+      "true_off": true,
+      "semantics": "true off via reasoning_effort=off",
+      "fields": {
+        "reasoning_effort": "off"
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.199,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    },
+    {
+      "id": "reasoning_effort_low",
+      "mechanism": "reasoning_effort",
+      "true_off": false,
+      "semantics": "lowest supported reasoning effort (no true off mode)",
+      "fields": {
+        "reasoning_effort": "low"
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.199,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    },
+    {
+      "id": "chat_template_kwargs.reasoning_effort_low",
+      "mechanism": "chat_template_kwargs.reasoning_effort",
+      "true_off": false,
+      "semantics": "lowest supported reasoning effort via chat_template_kwargs (no true off mode)",
+      "fields": {
+        "chat_template_kwargs": {
+          "reasoning_effort": "low"
+        }
+      },
+      "accepted": true,
+      "effective": false,
+      "result": {
+        "status": 200,
+        "wall_s": 0.198,
+        "finish_reason": "stop",
+        "prompt_tokens": 19,
+        "completion_tokens": 2,
+        "reasoning_tokens": null,
+        "reasoning_chars": 0,
+        "content_chars": 2,
+        "content_head": "OK",
+        "reasoning_head": "",
+        "signal": 2,
+        "signal_source": "completion_tokens_proxy"
+      }
+    }
+  ],
+  "selected": {
+    "id": "none_needed",
+    "mechanism": "none",
+    "request_fields": {},
+    "true_off": true,
+    "semantics": "baseline already produces no observable reasoning; no limiter needed",
+    "harness": null,
+    "note": "Probe baseline was already non-reasoning; confirm against the intended model route."
+  }
+}

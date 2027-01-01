@@ -1,0 +1,52 @@
+{
+ "requests": 4,
+ "prompt_tok": 2847,
+ "prefill_tps_weighted": 428.22,
+ "ttft_mean_s": 1.662,
+ "ttft_max_s": 3.997,
+ "completion_tok": 1573,
+ "decode_tps_weighted": 54.69,
+ "accepted": 1101,
+ "generated": 1407,
+ "accept_pct": 78.25,
+ "accept_mean_pct": 79.25,
+ "max_prompt_n": 2204,
+ "requests_detail": [
+  {
+   "ts": "2027-01-01T21:37:46.008077+00:00",
+   "prompt_n": 535,
+   "prompt_ms": 1561.02,
+   "eval_n": 343,
+   "eval_ms": 5841.01,
+   "acc": 246,
+   "gen": 288
+  },
+  {
+   "ts": "2027-01-01T21:37:52.853782+00:00",
+   "prompt_n": 2204,
+   "prompt_ms": 3996.6,
+   "eval_n": 158,
+   "eval_ms": 2707.2,
+   "acc": 114,
+   "gen": 132
+  },
+  {
+   "ts": "2027-01-01T21:37:55.646546+00:00",
+   "prompt_n": 41,
+   "prompt_ms": 528.28,
+   "eval_n": 112,
+   "eval_ms": 2200.23,
+   "acc": 75,
+   "gen": 108
+  },
+  {
+   "ts": "2027-01-01T21:38:14.279730+00:00",
+   "prompt_n": 67,
+   "prompt_ms": 562.5,
+   "eval_n": 960,
+   "eval_ms": 18011.83,
+   "acc": 666,
+   "gen": 879
+  }
+ ]
+}

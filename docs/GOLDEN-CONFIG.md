@@ -15,10 +15,10 @@ Last verified: **2026-09-20**.
 | Field | Value |
 |---|---|
 | Registry | `ghcr.io/snailium/llama.cpp-vulkan/llama-vulkan` |
-| Production tag | **`:stable` = `:v1.2.0`** — digest `sha256:5d1f3bf3…`, 2026-12-16 |
-| `:latest` / `:server-dev` | **`b13719`** dev build — digest `sha256:a7f4234b…`, promoted 2026-12-27 (`:latest` moved off `:v1.2.0`; `:stable` / `:v1.2.0` untouched) |
-| Rollback point | `:v1.1.1` = `sha256:aed8cdd8…` (untouched by the v1.2.0 promote) |
-| Previous release | `:v1.1.1` (2026-12-04, `aed8cdd8…`) — llama.cpp 1.1.1-dev (build 1, `1579b02`), Mesa 26.3.1~kisak3~r. The v1.2.0 promote repointed `:stable` and `:latest` from it. The older `:v1.0.0` (`d14ca282…`, rebuilt 2026-11-24 with Mesa 26.3.1~kisak2) remains an earlier rollback anchor. |
+| Production tag | **`:stable` = `:v1.3.0`** — digest `sha256:5aebc10d…`, 2026-12-31 |
+| `:latest` / `:server-dev` | **`b13719`** dev build — digest `sha256:a7f4234b…`, promoted 2026-12-27 (unchanged by the v1.3.0 promote) |
+| Rollback point | `:v1.2.0` = `sha256:5d1f3bf3…` |
+| Previous release | `:v1.2.0` (2026-12-16, `5d1f3bf3…`) — llama.cpp 1.2.0-dev (build 1, `7b923e6`), Mesa 26.3.1~kisak3~r. The v1.3.0 promote repointed `:stable` from it; `:v1.2.0` itself is untouched. The older `:v1.1.1` (`aed8cdd8…`, 2026-12-04) and `:v1.0.0` (`d14ca282…`, rebuilt 2026-11-24 with Mesa 26.3.1~kisak2) remain earlier rollback anchors. |
 | Entrypoint | image default — **never override it** |
 
 This image ships **both** ANV (Intel) and RADV (AMD) ICDs; the `--device` index
@@ -397,6 +397,26 @@ module's 3.16 GB). Dropping the draft KV to q4_0 is the consistent companion cha
 > `v0.9.0`/`v1.0.0`/`v1.1.1` precedent that model-quality and agent-strategy failures do not gate when the backend
 > is clean. Report: [`benchmark/runs/server-m26.3-v1.2.0-20261216-2119/REPORT.md`](../benchmark/runs/server-m26.3-v1.2.0-20261216-2119/REPORT.md).
 
+> **2027-01-01 — `v1.3.0` verified on both targets and PROMOTED to `:stable` and `:v1.3.0`.**
+> Tested digest **`sha256:5aebc10d92ea55e29f5f87a072e966e658ef3818ba14b0e5dd1c7f98d9e5dd55`**
+> (`server-m26.3-v1.3.0-20261231-1926`, image created 2026-12-31T19:38Z), llama.cpp **1.3.0-dev**
+> (build 1, `f1abd29`), Mesa **26.3.1~kisak3~r** (unchanged from `:v1.2.0` — a **llama.cpp-only
+> change**), loader 1.4.341.0-1. Both cards ran the full battery sequentially against their §2/§4
+> goldens, read back live (`/props` + loader): ctx 131072, `n_slots=1`, `flash_attn enabled`,
+> 65/65 layers, `cache_k`/`cache_v` as specified, mmproj on `Vulkan0`; XTX free VRAM 1441 MiB, B70
+> loader leaves 5158 MiB (runtime free 6721 MiB). **Zero backend faults on either card**
+> (`RestartCount=0`, `OOMKilled=false`, 0 crash signatures, 0 E lines, kernel log clean). Task
+> results: **7900 XTX 5 PASS / 3 FAIL** (T2 prose-wrapped SVG, V2 labels, V3 load index/brand) and
+> **B70 5 PASS / 3 FAIL** (A3 unit error — Open-Meteo `snowfall_sum` is cm, 163.7 cm reported as
+> 16.4 cm; V2 labels, V3 load index/brand). The XTX A3 passed with **280.7 cm** from ECCC station
+> 6106001 (monthly Sum rows re-checked); XTX max prompt reached **97,001 tokens** without a wedge.
+> **Gate note:** the letter of the stable rule ("both cards pass") was **not** met; promotion was
+> taken on an **explicit human decision** following the `v0.9.0`/`v1.0.0`/`v1.1.1`/`v1.2.0`
+> precedent that model-quality and agent-strategy failures do not gate when the backend is clean.
+> `:v1.2.0` (`5d1f3bf3…`) is untouched as the rollback point; `:latest`/`:server-dev` remain on the
+> `b13719` dev build. Report:
+> [`benchmark/runs/server-m26.3-v1.3.0-20261231-1926/REPORT.md`](../benchmark/runs/server-m26.3-v1.3.0-20261231-1926/REPORT.md).
+
 > **2026-12-04 — `v1.1.1` verified on both targets and PROMOTED to `:stable`, `:v1.1.1` and `:latest`.**
 > Tested digest **`sha256:aed8cdd80acfc881b04cafad63de85227a17697d706d05faf811f47db9713c6d`**, image created
 > 2026-12-04T10:15Z, llama.cpp **1.1.1-dev (build 1, `1579b02`)**, Mesa **26.3.1~kisak3~r**, loader 1.4.341.0-1.
@@ -549,3 +569,4 @@ Do not promote a Vulkan image on B70 evidence alone.
 | **2026-12-17** | **`v1.2.0` PROMOTED to `:stable`, `:v1.2.0` and `:latest`.** Tested digest `sha256:5d1f3bf344f5746bff2136a61b71c5355b1e0c5b4d7adec20f54ea5b0e71e496` (llama.cpp `1.2.0-dev`, build 1, `7b923e6`; **Mesa 26.3.1~kisak3~r unchanged** from `:v1.1.1` — llama.cpp-only change). Both cards ran the full battery sequentially against their §2/§4 goldens, read back live (`/props` + loader): **zero backend faults** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure / truncation, kernel log clean). 7900 XTX **5 PASS / 3 FAIL**, B70 **5 PASS / 3 FAIL** (both: A3, V2, V3). Failures are model-quality/agent-strategy: A3 reported the ECCC `TOTAL_SNOW` sum in **mm** though the field is **cm** (259.0 cm XTX, 258.6 cm B70), V2 missed labels and invented some, V3 missed `118S` and asserted an unreadable brand. **Gate note:** the letter of the stable rule ("both cards pass") was not met; the promote was an **explicit human decision** recorded as such, following the `v0.9.0`/`v1.0.0`/`v1.1.1` precedent. `:v1.1.1` (`aed8cdd8…`) is untouched as the rollback point. Report: [`benchmark/runs/server-m26.3-v1.2.0-20261216-2119/REPORT.md`](../benchmark/runs/server-m26.3-v1.2.0-20261216-2119/REPORT.md). |
 
 | **2026-12-27** | **Dev build `b13719` PROMOTED to `:server-dev` and `:latest`.** Tested digest `sha256:a7f4234bbfab9ba071e062dd747f127e71bb698a15f6b9cec6540f5db466029f` (`server-dev-m26.3-b13719-20261226-0510`, llama.cpp `b13719` = v1.2.0+351, Mesa 26.3). 7900 XTX only: **6/8 PASS** (T1/T2/A1/A2/V1/V2 pass; A3 FAIL — honest "no total" answer after choosing STN_ID 4337 whose ECCC fields are null (correct key 49568); V3 FAIL — `118S` not read, brand asserted BRIDGESTONE DUELER H/P where truth is unreadable). Zero backend faults (274 requests, 0 crash sigs, max prompt 83,984). `:server-dev`, `:latest` and the candidate tag all verified to resolve to the tested digest; `:stable` / `:v1.2.0` deliberately left at v1.2.0. Archive: [`benchmark/server-dev-m26.3-b13719-20261226-0510/REPORT.md`](../benchmark/server-dev-m26.3-b13719-20261226-0510/REPORT.md). |
+| **2027-01-01** | **`v1.3.0` PROMOTED to `:stable` and `:v1.3.0`.** Tested digest `sha256:5aebc10d92ea55e29f5f87a072e966e658ef3818ba14b0e5dd1c7f98d9e5dd55` (`server-m26.3-v1.3.0-20261231-1926`, image created 2026-12-31T19:38Z; llama.cpp `1.3.0-dev` build 1 `f1abd29`; **Mesa 26.3.1~kisak3~r unchanged** — llama.cpp-only change). Both cards ran the full battery sequentially against their §2/§4 goldens, read back live: **zero backend faults** (`RestartCount=0`, `OOMKilled=false`, no SIGSEGV / device-lost / ring-timeout / alloc-failure / kernel GPU event, 0 E lines). 7900 XTX **5 PASS / 3 FAIL** (T2 prose-wrapped SVG, V2 five labels + invented labels, V3 missed `118S` and asserted unreadable brand), B70 **5 PASS / 3 FAIL** (A3 unit error — Open-Meteo `snowfall_sum` is **cm**, 163.7 cm reported as 16.4 cm; V2 labels, V3 missed `118S` and asserted unreadable brand). XTX A3 passed: **280.7 cm** from ECCC station 6106001 with monthly Sum rows re-checked; XTX max prompt 97,001 tokens completed without a wedge; XTX free VRAM 1441 MiB, B70 loader leaves 5158 MiB. B70 production `strata-b70-sycl` was stopped for the test and restored/verified afterwards. **Gate note:** the letter of the stable rule ("both cards pass") was not met; the promote was an **explicit human decision** following the `v0.9.0`/`v1.0.0`/`v1.1.1`/`v1.2.0` precedent. `:v1.2.0` (`5d1f3bf3…`) is untouched as the rollback point; `:latest`/`:server-dev` remain on `b13719`. Report: [`benchmark/runs/server-m26.3-v1.3.0-20261231-1926/REPORT.md`](../benchmark/runs/server-m26.3-v1.3.0-20261231-1926/REPORT.md). |
